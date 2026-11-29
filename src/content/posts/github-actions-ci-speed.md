@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-11-29
 title: 'CI 속도 개선 — GitHub Actions 7분을 4분으로 줄인 기록'
 description: '로그로 병목을 재고 job 분리·Playwright 이미지·샤딩을 적용했습니다. 효과가 없던 시도와 숨김 폴더 함정도 정리합니다.'
 tags: ['github-actions', 'testing', 'devops']
