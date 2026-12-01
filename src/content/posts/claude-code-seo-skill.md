@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-01
 title: 'Claude Code 스킬 만들기 — 네이버·구글 SEO 점검과 평가'
 description: '검색 노출 기준을 묶은 뒤 같은 요청을 적용 전후로 시켜 비교했습니다. 정규식 검사 54개 중 통과가 30개에서 54개로.'
 tags: ['seo', 'claude-code', 'ai']
