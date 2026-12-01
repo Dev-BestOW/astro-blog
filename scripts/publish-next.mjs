@@ -3,6 +3,7 @@
 //   목적지 slug에서 제거해 URL을 깔끔하게 만든다.
 // - pubDate: 프론트매터의 pubDate를 "발행일(KST)"로 덮어쓴다(없으면 삽입).
 // - 큐가 비면 아무것도 하지 않고 정상 종료(exit 0) → 워크플로가 커밋을 건너뛴다.
+// - 하루 한 편: posts/ 에 pubDate 가 오늘(KST)인 글이 있으면 아무것도 하지 않고 정상 종료(같은 방식으로 커밋을 건너뛴다).
 // GitHub Actions(.github/workflows/daily-post.yml)에서 매일 실행된다. 로컬 테스트: `node scripts/publish-next.mjs`.
 
 import { readdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
@@ -35,8 +36,25 @@ if (files.length === 0) {
   process.exit(0);
 }
 
-const src = files[0];
 const today = kstToday();
+
+// 하루 한 편: pubDate 가 오늘(KST)인 글이 이미 있으면 건너뛴다. 예약 실행이 늦게 와서(GitHub 가 몇 시간 늦추거나 빠뜨림)
+// 손으로 Run workflow 를 누른 날, 늦은 예약 실행이 다음 글까지 내보내지 않게 한다(2026-12-01). 손으로 쓴 글을 오늘 날짜로 올린 날도 같다.
+const publishedToday = [];
+for (const name of await readdir(POSTS_DIR)) {
+  if (!/\.mdx?$/.test(name)) continue;
+  const head =
+    (await readFile(join(POSTS_DIR, name), 'utf8')).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+  if (head.match(/^pubDate:\s*['"]?(\d{4}-\d{2}-\d{2})/m)?.[1] === today) publishedToday.push(name);
+}
+if (publishedToday.length > 0) {
+  console.log(
+    `오늘(${today}) 이미 발행한 글이 있습니다: ${publishedToday.join(', ')} — 하루 한 편이라 건너뜀.`,
+  );
+  process.exit(0);
+}
+
+const src = files[0];
 let content = await readFile(join(QUEUE_DIR, src), 'utf8');
 
 // 프론트매터 존재 확인

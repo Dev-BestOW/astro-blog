@@ -111,7 +111,7 @@ OG/RSS/사이트맵/태그는 자동 생성. 초안은 `draft: true`(프로덕�
 - 본문: 소제목으로 나누고, 핵심 정보는 이미지가 아닌 텍스트로, 이미지는 `alt`, 인용은 원문 링크. 직접 해 본 경험·측정값을 쓴다(가이드 "콘텐츠 작성 5원칙").
 - 사이트 쪽: 쪽마다 고유한 title·description, 절대 주소 canonical, 없는 쪽은 404 상태, 사이트맵·RSS 는 같은 도메인 절대 주소. 새 쪽 유형을 만들면 이 기준으로 확인한다.
 
-**예약 발행(매일 1편)**: `content-queue/`(컬렉션 밖)에 미리 쓴 글을 쌓아두면 `.github/workflows/daily-post.yml`이 매일 1편씩 `posts/`로 옮겨 발행(`scripts/publish-next.mjs`, 파일명 오름차순·선행 `NN-` 접두어는 slug에서 제거·`pubDate`는 발행일로 자동 갱신). 큐가 비면 무동작. 자세한 사용법은 `content-queue/README.md`.
+**예약 발행(매일 1편)**: `content-queue/`(컬렉션 밖)에 미리 쓴 글을 쌓아두면 `.github/workflows/daily-post.yml`이 매일 1편씩 `posts/`로 옮겨 발행(`scripts/publish-next.mjs`, 파일명 오름차순·선행 `NN-` 접두어는 slug에서 제거·`pubDate`는 발행일로 자동 갱신). 큐가 비거나 오늘(KST) 발행한 글(`pubDate` 가 오늘)이 이미 있으면 무동작 — 예약 실행이 늦어 손으로 Run workflow 를 눌러도 하루 두 편이 나가지 않는다. 자세한 사용법은 `content-queue/README.md`.
 
 - 큐 글은 빌드 대상이 아니다(제목·설명 길이는 `pnpm check` 가 큐까지 검사). 넣기 전에 `posts/` 에 잠깐 복사(`pubDate` 추가)해 `pnpm check`·`pnpm build` 로 확인하고 복사본을 지운다.
 - cron 은 00:00 UTC(09:00 KST)지만 **실제 실행은 4~5시간 늦다**(14시 KST 전후). 오전에 안 돈 것은 대개 지연이다 — 오후에 다시 본다.
