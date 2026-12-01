@@ -20,6 +20,18 @@ const POLL_MS = Math.min(15 * 1000, WAIT_MS);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/**
+ * GitHub Actions 에서만 결과를 annotation 으로도 남긴다(로컬 실행은 그대로). 워크플로의 이 단계는 continue-on-error 라
+ * 실패해도 단계 결론이 success 로 보이고, 로그는 로그인해야 열린다 — annotation 은 공개 API(check-runs/<job id>/annotations)로
+ * 읽을 수 있어 결과를 로그 없이 확인할 수 있다(2026-12-01). 실패는 warning, 성공은 notice(200·202 구분).
+ */
+function annotate(level, message) {
+  if (process.env.GITHUB_ACTIONS !== 'true') return;
+  // 워크플로 명령의 값에서 %·줄바꿈은 이스케이프해야 한다
+  const escaped = String(message).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  console.log(`::${level}::${escaped}`);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
@@ -70,6 +82,7 @@ async function main() {
     return;
   }
   let failed = false;
+  const results = [];
   for (const endpoint of ENDPOINTS) {
     const res = await fetch(endpoint, {
       method: 'POST',
@@ -79,14 +92,18 @@ async function main() {
     const text = (await res.text()).slice(0, 200);
     const ok = res.status === 200 || res.status === 202;
     if (!ok) failed = true;
-    console.log(
-      `${ok ? '성공' : '실패'} ${res.status} ${endpoint} (${urls.length}개)${text ? ` — ${text}` : ''}`,
-    );
+    const line = `${ok ? '성공' : '실패'} ${res.status} ${endpoint} (${urls.length}개)${text ? ` — ${text}` : ''}`;
+    console.log(line);
+    if (!ok) annotate('warning', `IndexNow ${line}`);
+    results.push(`${new URL(endpoint).host} ${res.status}`);
   }
+  if (!failed) annotate('notice', `IndexNow 보냄: ${results.join(' · ')} — ${urls.join(' ')}`);
   if (failed) process.exit(1);
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(message);
+  annotate('warning', `IndexNow 실패: ${message}`);
   process.exit(1);
 });
