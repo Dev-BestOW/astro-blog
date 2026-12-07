@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-07
 title: 'IndexNow 로 바뀐 쪽만 알리기 — 사이트맵 lastmod 비교'
 description: '배포 전 지금 사이트맵과 새 사이트맵을 견줘 네이버에 보낼 주소를 골랐습니다. 빌드 날짜를 lastmod 로 쓰면 안 되는 이유도 다룹니다.'
 tags: ['seo', 'github-actions', 'naver']
