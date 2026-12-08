@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-08
 title: '구글 서치 콘솔 첫 3주 — 개발 문서에 들어온 검색어'
 description: '노출 160·클릭 3. React 대신 은행 코드·주민번호 앞자리 검색이 들어왔습니다. 표본 방문 통계를 읽는 법도 다룹니다.'
 tags: ['seo', 'analytics', 'design-system']
