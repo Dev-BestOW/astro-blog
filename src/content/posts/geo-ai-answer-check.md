@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-09
 title: 'AI 답변에 내 라이브러리가 나올까 — GEO 첫 측정'
 description: 'AI 서비스 3곳에 같은 질문 5개를 넣었습니다. 인용은 Perplexity 3번뿐, 출처는 문서 쪽이 아닌 첫 화면·llms.txt 였습니다.'
 tags: ['geo', 'seo', 'ai']
