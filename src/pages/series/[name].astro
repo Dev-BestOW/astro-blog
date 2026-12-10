@@ -12,11 +12,26 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { name, posts } = Astro.props;
+// 편이 많아 1편부터 내려가기 길다 — 이어 읽으러 온 사람을 위해 최근 편을 위에 바로 둔다
+const latest = posts.length > 1 ? posts[posts.length - 1] : null;
 ---
 
 <BaseLayout title={name} description={`${name} 연재 (${posts.length}편)`}>
   <h1 class="text-2xl font-bold tracking-tight">{name}</h1>
   <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{posts.length}편</p>
+  {
+    latest && (
+      <p class="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm dark:border-neutral-800 dark:bg-neutral-900">
+        <span class="text-neutral-600 dark:text-neutral-400">최근 편 · {posts.length}번째</span>{' '}
+        <a
+          href={`/posts/${latest.id}/`}
+          class="-my-1 inline-block py-1 font-medium text-accent hover:underline"
+        >
+          {latest.data.title} →
+        </a>
+      </p>
+    )
+  }
 
   <ol class="mt-6 divide-y divide-neutral-200 dark:divide-neutral-800">
     {

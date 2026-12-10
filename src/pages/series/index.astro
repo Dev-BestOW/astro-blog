@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllSeries } from '../../utils/posts';
+import { formatDate, getAllSeries } from '../../utils/posts';
 
 const series = await getAllSeries();
 ---
@@ -13,14 +13,21 @@ const series = await getAllSeries();
       <p class="text-neutral-600 dark:text-neutral-400">아직 연재가 없습니다.</p>
     ) : (
       <ul class="divide-y divide-neutral-200 dark:divide-neutral-800">
-        {series.map(({ name, count }) => (
-          <li class="py-5">
-            <a href={`/series/${name}/`} class="group block">
-              <h2 class="text-xl font-semibold tracking-tight group-hover:text-accent">{name}</h2>
-              <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{count}편</p>
-            </a>
-          </li>
-        ))}
+        {series.map(({ name, count, posts }) => {
+          // 최근 편 = 연재 순서의 마지막 편(첫 화면 시리즈 카드와 같은 기준)
+          const latest = posts[posts.length - 1];
+          return (
+            <li class="py-5">
+              <a href={`/series/${name}/`} class="group block">
+                <h2 class="text-xl font-semibold tracking-tight group-hover:text-accent">{name}</h2>
+                <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{count}편</p>
+                <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                  최근 편: {latest.data.title} ({formatDate(latest.data.pubDate)})
+                </p>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     )
   }
