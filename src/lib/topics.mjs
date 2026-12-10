@@ -14,5 +14,10 @@ export const TOPICS = /** @type {const} */ ([
   { slug: 'search-blog', name: '검색·블로그 운영', summary: '서치 콘솔·네이버·GEO·IndexNow' },
 ]);
 
-/** @type {['accessibility', 'react-design-system', 'web-platform', 'korean-ui', 'search-blog']} */
+// 타입은 TOPICS 에서 끌어온다 — 주제를 더하면 slug 튜플 타입(스키마 z.enum·post.data.topic)도 함께 따라온다.
+/**
+ * @template {readonly { slug: string }[]} T
+ * @typedef {{ -readonly [K in keyof T]: T[K] extends { slug: infer S } ? S : never }} SlugTuple
+ */
+/** @type {SlugTuple<typeof TOPICS>} */
 export const TOPIC_SLUGS = /** @type {any} */ (TOPICS.map((t) => t.slug));
