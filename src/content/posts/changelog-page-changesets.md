@@ -3,6 +3,7 @@ pubDate: 2026-12-05
 title: '변경 기록 쪽 자동 생성 — changesets 와 git 태그 날짜'
 description: 'npm 배포 기록을 빌드 때 읽어 날짜별 한국어 쪽으로 그렸습니다. 얕은 clone 에서 날짜가 틀어지는 함정도 정리합니다.'
 tags: ['changesets', 'nextjs', 'git']
+topic: react-design-system
 series: 'BestOW UI 만들기'
 draft: false
 ---

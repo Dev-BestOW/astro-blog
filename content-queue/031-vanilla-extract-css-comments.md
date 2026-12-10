@@ -2,6 +2,7 @@
 title: 'CSS 번들 3/4 가 주석이었다 — vanilla-extract'
 description: 'brotli 33 kB 로 잡힌 디자인 시스템 CSS 의 원인은 파일마다 붙은 디버그 이름 주석이었습니다. 4분의 1 로 줄인 방법입니다.'
 tags: ['css', 'performance', 'design-system']
+topic: react-design-system
 series: 'BestOW UI 만들기'
 draft: false
 ---

@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getTopicGroups, topicPageDescription, topicPageTitle } from '../../utils/topics';
+
+// 글이 있는 주제만 쪽을 만든다. /topics/ 목록 쪽은 없다(첫 화면 주제 카드가 그 역할).
+export const getStaticPaths = (async () => {
+  const groups = await getTopicGroups();
+  return groups.map(({ topic, posts }) => ({
+    params: { topic: topic.slug },
+    props: { topic, posts },
+  }));
+}) satisfies GetStaticPaths;
+
+const { topic, posts } = Astro.props;
+---
+
+<BaseLayout title={topicPageTitle(topic)} description={topicPageDescription(topic, posts.length)}>
+  <h1 class="mb-6 text-2xl font-bold tracking-tight">
+    {topic.name}
+    <span class="mt-1 block text-base font-normal text-neutral-600 dark:text-neutral-400">
+      {topic.summary} · {posts.length}편
+    </span>
+  </h1>
+
+  <div class="divide-y divide-neutral-200 dark:divide-neutral-800">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+
+  <a href="/" class="mt-8 inline-block text-sm text-accent hover:underline"> ← 첫 화면 </a>
+</BaseLayout>

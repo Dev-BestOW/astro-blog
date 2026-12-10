@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import Pagination from '../components/Pagination.astro';
 import { getAllSeries, getPublishedPosts, type Post } from '../utils/posts';
+import { getTopicGroups } from '../utils/topics';
 import { siteConfig } from '../config';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -13,8 +14,13 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page } = Astro.props as { page: Page<Post> };
 const isFirst = page.currentPage === 1;
-// 첫 화면 시리즈 안내 — 블로그가 무엇을 꾸준히 다루는지 보여 준다(2편 이상인 시리즈만)
+// 첫 화면 머리 줄의 연재 링크 — 2편 이상인 시리즈만(여럿이면 · 로 이어 붙임)
 const series = isFirst ? (await getAllSeries()).filter(({ count }) => count >= 2) : [];
+const postCount = isFirst ? (await getPublishedPosts()).length : 0;
+// 주제 카드 — 글 하나를 읽고 첫 화면에 온 사람이 같은 주제 글을 더 고르게(글 없는 주제는 빠짐)
+const topicGroups = isFirst ? await getTopicGroups() : [];
+// 구역 소제목(③): 대표색 얇은 왼쪽 선
+const sectionTitle = 'mb-3 border-l-[3px] border-accent pl-2 text-xl font-bold tracking-tight';
 ---
 
 <BaseLayout
@@ -26,38 +32,72 @@ const series = isFirst ? (await getAllSeries()).filter(({ count }) => count >= 2
   {
     isFirst ? (
       <>
-        <section class="mb-10 border-b border-neutral-200 pb-8 dark:border-neutral-800">
-          <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{siteConfig.title}</h1>
-          <p class="mt-3 text-lg text-neutral-600 dark:text-neutral-400">
+        <section class="mb-10 border-b border-neutral-200 pb-6 dark:border-neutral-800">
+          <h1 class="text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
             {siteConfig.description}
+          </h1>
+          <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
+            {siteConfig.author} · 글 {postCount}편
+            {series.map(({ name, count }) => (
+              <>
+                {' · 연재 '}
+                <a
+                  href={`/series/${name}/`}
+                  class="-my-1 inline-block py-1 font-medium text-accent hover:underline"
+                >
+                  {name} {count}편 →
+                </a>
+              </>
+            ))}
           </p>
         </section>
-        {series.length > 0 && (
-          <section aria-labelledby="series-title" class="mb-10">
-            <h2 id="series-title" class="mb-3 text-xl font-bold tracking-tight">
-              시리즈
+        {topicGroups.length > 0 && (
+          <section aria-labelledby="topics-title" class="mb-10">
+            <h2 id="topics-title" class={sectionTitle}>
+              주제별로 보기
             </h2>
-            <ul class="space-y-2">
-              {series.map(({ name, count, posts }) => (
-                <li>
+            <ul class="grid gap-3 sm:grid-cols-2">
+              {topicGroups.map(({ topic, posts }, i) => (
+                <li
+                  data-topic={topic.slug}
+                  class:list={[
+                    'rounded-lg border border-neutral-200 p-4 hover:border-accent dark:border-neutral-800',
+                    topicGroups.length % 2 === 1 && i === topicGroups.length - 1 && 'sm:col-span-2',
+                  ]}
+                >
+                  <h3 class="flex items-baseline gap-2">
+                    <a
+                      href={`/topics/${topic.slug}/`}
+                      class="-my-1 py-1 font-semibold tracking-tight hover:text-accent"
+                    >
+                      {topic.name}
+                    </a>
+                    <span class="text-sm font-normal text-neutral-600 dark:text-neutral-400">
+                      {posts.length}편
+                    </span>
+                  </h3>
+                  <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{topic.summary}</p>
+                  <ul class="mt-2 space-y-1 text-sm">
+                    {posts.slice(0, 2).map((post) => (
+                      <li>
+                        <a href={`/posts/${post.id}/`} class="block py-1 hover:text-accent">
+                          {post.data.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                   <a
-                    href={`/series/${name}/`}
-                    class="group block rounded-lg border border-neutral-200 p-4 hover:border-accent dark:border-neutral-800"
+                    href={`/topics/${topic.slug}/`}
+                    class="-my-1 mt-2 inline-block py-1 text-sm font-medium text-accent hover:underline"
                   >
-                    <span class="font-semibold tracking-tight group-hover:text-accent">{name}</span>
-                    <span class="ml-2 text-sm text-neutral-600 dark:text-neutral-400">
-                      {count}편
-                    </span>
-                    <span class="mt-1 block text-sm text-neutral-600 dark:text-neutral-400">
-                      최근: {posts[posts.length - 1].data.title}
-                    </span>
+                    모두 보기<span class="sr-only"> — {topic.name}</span> →
                   </a>
                 </li>
               ))}
             </ul>
           </section>
         )}
-        <h2 class="mb-2 text-xl font-bold tracking-tight">최근 글</h2>
+        <h2 class={sectionTitle}>최근 글</h2>
       </>
     ) : (
       <section class="mb-8">

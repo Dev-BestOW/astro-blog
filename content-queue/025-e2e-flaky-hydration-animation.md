@@ -2,6 +2,7 @@
 title: 'E2E 테스트 간헐 실패 — hydration 전 클릭과 애니메이션'
 description: 'CI WebKit 에서만 가끔 깨지던 Playwright 사례 세 가지를 CPU 30배 스로틀로 재현하고 고친 기록입니다.'
 tags: ['testing', 'playwright', 'react']
+topic: react-design-system
 series: 'BestOW UI 만들기'
 draft: false
 ---

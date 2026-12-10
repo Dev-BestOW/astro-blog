@@ -4,6 +4,7 @@ updatedDate: 2026-11-25
 title: 'INP와 FID 차이 — 바뀐 반응성 지표와 개선 방법'
 description: 'Core Web Vitals 반응성 지표가 FID에서 INP로 바뀌었습니다. INP가 재는 것, 기준값 200ms, 개선 방법을 정리합니다.'
 tags: ['performance', 'frontend']
+topic: web-platform
 ---
 
 2024년 3월 12일, 구글은 Core Web Vitals의 반응성(responsiveness) 지표를 **FID(First Input Delay)에서 INP(Interaction to Next Paint)로 교체**했습니다. FID로 통과하던 사이트가 INP에선 떨어질 수 있어, 두 지표가 무엇을 재는지부터 정확히 구분해야 합니다.

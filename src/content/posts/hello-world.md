@@ -4,6 +4,7 @@ description: 'Astro로 만든 개발 블로그의 첫 글입니다. 스택과 �
 pubDate: 2026-07-06
 updatedDate: 2026-11-18
 tags: ['astro', 'blog']
+topic: search-blog
 draft: true
 ---
 

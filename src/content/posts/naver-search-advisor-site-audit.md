@@ -3,6 +3,7 @@ pubDate: 2026-11-30
 title: '네이버 서치어드바이저 가이드로 사이트 점검 — 고친 7가지'
 description: '웹마스터 가이드 54개 문서와 구글 Search Central 로 문서 사이트를 대조해 파비콘·이동 경로·사이트 이름을 고쳤습니다.'
 tags: ['seo', 'nextjs', 'design-system']
+topic: search-blog
 series: 'BestOW UI 만들기'
 draft: false
 ---

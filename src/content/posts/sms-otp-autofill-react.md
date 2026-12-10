@@ -4,6 +4,7 @@ description: '6칸 인증번호 입력을 입력창 하나로 만들고 one-time
 pubDate: 2026-11-16
 updatedDate: 2026-11-23
 tags: ['react', 'forms', 'accessibility', 'mobile']
+topic: korean-ui
 series: 'BestOW UI 만들기'
 draft: false
 ---

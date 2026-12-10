@@ -2,11 +2,14 @@
 // - 제목 40자, 설명 80자 이내(네이버 "사이트 간단 체크" 권장)
 // - 제목·설명 각각에서 같은 낱말을 두 번 이상 쓰지 않는다("키워드 반복·남용") — 경고만. 조사까지 붙여 세는 단순한 방식이라
 //   "미디어 쿼리는 … 컨테이너 쿼리는" 같은 비교 문장과 키워드 반복을 가리지 못한다. 경고가 나오면 사람이 읽고 판단한다.
+// - 주제(`topic`)가 있고 다섯 주제(src/lib/topics.mjs) 중 하나인지 — 실패. 대기열 글은 스키마로 못 잡아 여기서 본다
+//   (없으면 posts/ 로 옮겨진 날 배포 빌드가 깨진다).
 // 발행 글(src/content/posts)과 예약 글(content-queue — Astro 컬렉션 밖이라 스키마로 못 잡는다)을 함께 본다.
 // `pnpm check` 에 포함돼 로컬 검증·CI 에서 돈다. 단독 실행: `node scripts/check-meta.mjs`.
 
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { TOPIC_SLUGS } from '../src/lib/topics.mjs';
 
 export const TITLE_MAX = 40;
 export const DESCRIPTION_MAX = 80;
@@ -49,6 +52,14 @@ export function checkMeta(title, description) {
   return { problems, warnings };
 }
 
+/** 주제 값 문제 목록(없으면 빈 배열). */
+export function checkTopic(value) {
+  const choices = TOPIC_SLUGS.join('·');
+  if (!value) return [`topic 없음 — ${choices} 중 하나`];
+  if (!TOPIC_SLUGS.includes(value)) return [`topic '${value}' 은 목록 밖 — ${choices} 중 하나`];
+  return [];
+}
+
 async function main() {
   let failed = 0;
   let checked = 0;
@@ -62,6 +73,7 @@ async function main() {
         readField(source, 'title'),
         readField(source, 'description'),
       );
+      problems.push(...checkTopic(readField(source, 'topic')));
       checked += 1;
       if (problems.length) {
         failed += 1;
@@ -75,12 +87,12 @@ async function main() {
   }
   if (failed) {
     console.error(
-      `\n${failed}편이 검색 노출 기준(제목 ${TITLE_MAX}자·설명 ${DESCRIPTION_MAX}자)을 넘었습니다. CLAUDE.md "글 쓰는 법 › 검색 노출" 참고.`,
+      `\n${failed}편이 검색 노출 기준(제목 ${TITLE_MAX}자·설명 ${DESCRIPTION_MAX}자)을 넘었거나 주제(topic)가 없습니다. CLAUDE.md "글 쓰는 법" 참고.`,
     );
     process.exit(1);
   }
   console.log(
-    `✓ 글 ${checked}편 제목·설명 검사 통과 (제목 ≤${TITLE_MAX}, 설명 ≤${DESCRIPTION_MAX})`,
+    `✓ 글 ${checked}편 제목·설명·주제 검사 통과 (제목 ≤${TITLE_MAX}, 설명 ≤${DESCRIPTION_MAX})`,
   );
 }
 

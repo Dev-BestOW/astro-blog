@@ -3,6 +3,7 @@ pubDate: 2026-12-04
 title: '1인 개발 GitHub Flow — ruleset 으로 main 지키기'
 description: 'git-flow 대신 PR·squash·CI 통과를 강제했습니다. 워크플로 push 권한과 job 이름이 바뀔 때의 함정도 정리합니다.'
 tags: ['github', 'git', 'devops']
+topic: react-design-system
 series: 'BestOW UI 만들기'
 draft: false
 ---

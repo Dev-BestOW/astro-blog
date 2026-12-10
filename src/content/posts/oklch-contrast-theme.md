@@ -3,6 +3,7 @@ title: '대표색 하나로 명도 대비 4.5:1 지키기 — OKLCH 다크 모�
 description: '대표색 hex 하나로 라이트·다크 테마를 만들며 어떤 색이든 명도 대비 4.5:1, 포커스 링 3:1을 지키는 법을 OKLCH로 정리합니다.'
 pubDate: 2026-10-21
 tags: ['accessibility', 'design-system', 'color', 'oklch']
+topic: accessibility
 series: 'BestOW UI 만들기'
 draft: false
 ---

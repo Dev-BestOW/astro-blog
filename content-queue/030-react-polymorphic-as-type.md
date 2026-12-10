@@ -2,6 +2,7 @@
 title: 'React as prop 타입 — 기존 코드를 깨지 않는 다형성'
 description: 'as="time" 의 dateTime 이 타입 오류이던 컴포넌트를 오버로드 두 개로 고치며 1.x 호환을 지킨 방법입니다.'
 tags: ['typescript', 'react', 'design-system']
+topic: react-design-system
 series: 'BestOW UI 만들기'
 draft: false
 ---

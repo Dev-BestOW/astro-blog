@@ -4,6 +4,7 @@ updatedDate: 2026-11-25
 title: 'structuredClone으로 자바스크립트 깊은 복사하기'
 description: 'JSON.stringify 깊은 복사의 함정과 structuredClone이 복사하는 것·못 하는 것, 얕은 복사와 나눠 쓰는 기준을 봅니다.'
 tags: ['javascript', 'web-api']
+topic: web-platform
 ---
 
 깊은 복사를 위해 `JSON.parse(JSON.stringify(obj))`를 써 왔다면, 이제 표준 전역 함수 **`structuredClone`**이 있습니다. 다만 만능은 아니라, 되는 것과 안 되는 것을 정확히 알아야 합니다.

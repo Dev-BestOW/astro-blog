@@ -4,6 +4,7 @@ updatedDate: 2026-11-25
 title: 'AbortController — 비동기 취소의 표준 도구'
 description: 'fetch 취소만 알면 절반만 쓰는 겁니다. 리스너 정리·타임아웃·신호 결합까지 AbortController 실전 활용.'
 tags: ['javascript', 'async', 'web-api']
+topic: web-platform
 ---
 
 `AbortController`는 "취소 가능한 작업"을 위한 웹 표준입니다. `fetch` 취소로 처음 접하지만, 실제로는 **이벤트 리스너 정리·타임아웃·여러 취소 신호 결합**까지 아우르는 범용 도구입니다.

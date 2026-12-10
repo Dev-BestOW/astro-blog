@@ -4,6 +4,7 @@ updatedDate: 2026-11-23
 title: 'Storybook 문서가 검색에 안 잡힐 때 — 디자인 시스템 SEO'
 description: 'Storybook 만으로는 검색에 빈 쪽으로 보였습니다. 정적 문서 쪽·JSON-LD·네이버 제목 길이·llms.txt 로 고친 하루.'
 tags: ['seo', 'geo', 'react', 'documentation']
+topic: search-blog
 series: 'BestOW UI 만들기'
 draft: false
 ---

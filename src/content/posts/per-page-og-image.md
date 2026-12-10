@@ -3,6 +3,7 @@ pubDate: 2026-12-06
 title: 'OG 이미지 쪽마다 자동 생성 — 빌드된 h1 을 Chrome 으로 찍기'
 description: '문서 28쪽의 링크 미리보기를 스크립트로 만들고, 제목이 바뀌면 E2E 가 다시 찍으라고 알려 주게 했습니다.'
 tags: ['seo', 'playwright', 'nextjs']
+topic: search-blog
 series: 'BestOW UI 만들기'
 draft: false
 ---

@@ -4,6 +4,7 @@ updatedDate: 2026-11-25
 title: 'toSorted·toReversed — 원본을 안 바꾸는 배열 메서드'
 description: '원본을 바꾸지 않는 ES2023 배열 메서드 toSorted·toReversed·toSpliced·with를 React 상태 예로 정리합니다.'
 tags: ['javascript', 'typescript']
+topic: web-platform
 ---
 
 `array.sort()`가 **원본을 제자리에서(in-place) 바꾼다**는 사실에 한 번쯤 데여봤을 겁니다. React 상태 배열을 `sort()`하면 참조는 그대로라 리렌더가 안 되거나, 원본이 변형돼 버그가 납니다. ES2023이 이걸 언어 차원에서 해결했습니다.

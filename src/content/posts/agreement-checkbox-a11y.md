@@ -4,6 +4,7 @@ description: '약관 전체 동의 체크박스를 스크린리더로 들으면 
 pubDate: 2026-11-17
 updatedDate: 2026-11-18
 tags: ['accessibility', 'react', 'forms', 'korean']
+topic: korean-ui
 series: 'BestOW UI 만들기'
 draft: false
 ---

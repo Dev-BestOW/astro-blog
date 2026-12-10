@@ -13,10 +13,12 @@
    title: '제목'
    description: '설명'
    tags: ['frontend']
+   topic: web-platform
    ---
    본문…
    ```
    - `pubDate`는 **써도 되고 안 써도 됩니다** — 발행 시 자동으로 그날 날짜(KST)로 덮어써집니다.
+   - `topic`(주제)은 **필수** — `accessibility`·`react-design-system`·`web-platform`·`korean-ui`·`search-blog` 중 하나(`src/lib/topics.mjs`). 없으면 `pnpm check` 가 대기열 글도 실패로 잡고, 발행 스크립트도 그 글을 옮기지 않고 실패합니다(Actions 의 Daily post 가 빨갛게 — 그대로 옮기면 배포 빌드가 깨짐).
    - `draft`, `heroImage`, `series` 등 나머지 프론트매터는 그대로 유지됩니다.
 
 2. **발행 순서 = 파일명 오름차순.** 순서를 통제하려면 숫자 접두어를 씁니다:

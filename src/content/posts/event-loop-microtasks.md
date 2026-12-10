@@ -4,6 +4,7 @@ updatedDate: 2026-11-25
 title: '이벤트 루프 다시 보기 — 태스크와 마이크로태스크'
 description: 'setTimeout 과 Promise 실행 순서는 왜 다를까. 마이크로태스크 큐 동작으로 자바스크립트 비동기 순서를 정리합니다.'
 tags: ['javascript', 'async']
+topic: web-platform
 ---
 
 "자바스크립트는 싱글 스레드"라는 말은 자주 듣지만, **마이크로태스크 큐**가 언제 비워지는지까지 따져 보는 경우는 드뭅니다. 이걸 알면 `await` 순서, React 상태 배칭, 이벤트 핸들러 타이밍이 전부 한 그림으로 보입니다.

@@ -3,6 +3,7 @@ pubDate: 2026-11-19
 title: '하이픈 넣는 입력에서 커서가 끝으로 튀는 이유와 고치는 법'
 description: '전화번호 하이픈 자동 입력에서 커서가 끝으로 튀고 Backspace 가 안 먹는 문제를, 숫자 개수로 커서를 되돌려 고칩니다.'
 tags: ['react', 'forms', 'javascript']
+topic: korean-ui
 series: 'BestOW UI 만들기'
 draft: false
 ---

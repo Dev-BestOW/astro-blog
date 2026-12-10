@@ -3,6 +3,7 @@ title: '사업자등록번호 유효성 검사 공식 — 이상한 마지막 �
 description: '사업자등록번호 검증 공식(가중치 1,3,7,1,3,7,1,3,5)을 직접 계산하고, 이상한 마지막 항의 이유와 자바스크립트 코드를 정리합니다.'
 pubDate: 2026-11-15
 tags: ['javascript', 'validation', 'korean', 'forms']
+topic: korean-ui
 series: 'BestOW UI 만들기'
 draft: false
 ---

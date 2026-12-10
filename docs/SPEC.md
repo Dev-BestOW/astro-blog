@@ -61,6 +61,7 @@
 - [x] 검색 (Pagefind — 정적 클라이언트 검색, CF Pages와 궁합 좋음) ✅
 - [x] 댓글 (giscus) ✅
 - [x] 시리즈/연재 그룹핑 ✅
+- [x] 주제별 길잡이(첫 화면 주제 카드·`/topics/[topic]`) ✅
 - [ ] 다국어(i18n)
 - [ ] 조회수
 
@@ -80,6 +81,7 @@ src/
     posts/[...slug].astro
     tags/index.astro
     tags/[tag].astro
+    topics/[topic].astro  # 주제 쪽(글 있는 주제만, /topics/ 목록 쪽 없음)
     rss.xml.ts
   styles/
 public/               # 폰트, 파비콘, 정적 이미지
@@ -99,6 +101,7 @@ description: string
 pubDate: Date
 updatedDate?: Date
 tags: string[]
+topic: 'accessibility' | 'react-design-system' | 'web-platform' | 'korean-ui' | 'search-blog'  // 필수, 주제 하나
 draft: boolean = false        // true면 빌드에서 제외
 heroImage?: image()
 series?: string               // 연재 이름. 같은 값끼리 /series/[name]으로 묶임
@@ -106,6 +109,7 @@ seriesOrder?: number          // 시리즈 내 순서(오름차순). 없으면 p
 ```
 
 - **시리즈**: `series`가 같은 글끼리 하나의 연재로 묶인다. 순서는 `seriesOrder`(오름차순) → 동률/미지정 시 `pubDate`(오름차순, 1편이 먼저). `/series`(전체 목록)·`/series/[name]`(연재 상세)에서 탐색하고, 글 상세 상단엔 연재 한 줄(시리즈 이름·"N편 / 전체 M편")과 접힌 전체 목차(`<details>`, 현재 편 강조), 하단엔 이전/다음 편 이동을 제공한다.
+- **주제(`topic`, 필수)**: 글마다 주제 하나. 다섯 주제(순서·이름·한 줄 설명)는 `src/lib/topics.mjs` 의 `TOPICS` 한 곳에서 정의하고 스키마(zod enum)·첫 화면 주제 카드·주제 쪽(`/topics/<slug>/`)·`scripts/check-meta.mjs`(대기열 글까지 — 컬렉션 밖이라 스키마로 못 잡음)가 같은 목록을 쓴다. 값이 없거나 목록 밖이면 `pnpm check` 실패. 태그와 달리 화면 길잡이용 분류라, 글이 **푸는 문제**로 하나를 고른다(예: 약관 동의 체크박스 → 한국 서비스 화면). 주제를 바꿔도 `updatedDate` 는 올리지 않는다.
 - **태그 표시 이름**: `tags` 값은 영어 소문자(주소 `/tags/<tag>/` 그대로). 화면용 한국어 이름은 `src/config.ts` 의 `tagLabels`(제품·도구 이름은 넣지 않음 — 없으면 `#tag` 로만 보임). 태그 쪽 제목은 `tagPageTitle`(한국어 이름 + `#tag`, 편수는 넣지 않음), 설명은 `tagPageDescriptions`(최근 글 제목, 글 목록이 다른 태그끼리 겹치면 첫 글 제목) — `src/utils/tags.ts`. 새 태그를 쓰면 `tagLabels` 에 한국어 이름을 더할지 정한다. 글 카드·글 머리의 태그는 영어 그대로.
 - **heroImage / OG 정책**: `heroImage`는 **본문 상단 표시 전용**. 소셜 미리보기(OG)는 `heroImage` 유무와 무관하게 **satori 생성 PNG로 통일**(브랜드 일관성·항상 1200×630 보장). heroImage를 OG로 대체하려면 `BaseLayout`의 `image` prop만 조건부로 바꾸면 됨(소규모).
 
@@ -142,6 +146,7 @@ seriesOrder?: number          // 시리즈 내 순서(오름차순). 없으면 p
 
 ## 변경 이력
 
+- 2026-12-10: 첫 화면 주제별 길잡이(설계 `docs/superpowers/specs/2026-12-10-home-topics-design.md`). 글마다 필수 프론트매터 `topic`(다섯 주제, `src/lib/topics.mjs`) — 발행 36·초안 2·대기열 8편 배정(사용자 확인 표), `check-meta.mjs` 가 대기열까지 검사(없거나 목록 밖이면 `pnpm check` 실패). 주제 쪽 `/topics/<slug>/`(제목 "웹 접근성 주제 모아 보기" — 태그 쪽과 다름, 설명은 한 줄 설명 + 편수 39~45자, 글 0편 주제는 쪽·카드 없음 — korean-ui 를 잠깐 초안으로 바꿔 확인). 첫 화면: h1 을 소개 문장으로(① `<title>` 은 그대로), 시리즈 구역 대신 머리 줄 링크(②), "주제별로 보기"·"최근 글" 소제목에 대표색 왼쪽 선(③), 주제 카드 5개(최근 2편·모두 보기, 휴대폰 1열·sm 2열). 글 카드 메타 한 줄 — 시리즈 배지 `BestOW UI 만들기 · N`(시리즈 쪽 순번과 같음)·날짜·N분·태그(④). 소개 쪽 주제 5줄(주제 쪽 링크). 리뷰 반영: `publish-next.mjs` 가 옮기기 전에 `checkTopic` — 없거나 목록 밖이면 exit 1(배포 빌드를 깨는 커밋을 만들지 않음, 임시 폴더로 없음·오타·정상 3경우 확인). 확인: axe 위반 0(홈·2쪽·주제 쪽 2·태그 react·소개 × 1440·390 × 라이트·다크), 가로 넘침 0(320·390), 390 에서 "최근 글" 소제목 1320px(화면 1.56장, 주제 구역 1.24장).
 - 2026-12-10: 태그 한국어 이름·편수 — 화면용 이름표 `tagLabels`(24개, 제품·도구 이름 13개는 영어 그대로, 사용자 확인 표). `/tags/` 알약에 한국어 이름 + 작은 `#tag` + 편수, 설명은 글이 많은 주제 셋으로. 태그 쪽 h1 은 한국어 이름 아래 `#tag · N편`, 제목 "웹 접근성 글 모음 (#accessibility)"(전엔 `#accessibility`) — 편수는 제목에 넣지 않음(글이 늘 때마다 제목이 바뀌지 않게), 이름에 태그 낱말 조각이 있으면 `#tag` 를 빼 반복 없앰(seo·geo·ai·kwcag·web-api). 설명은 최근 글 제목(전엔 "<tag> 태그의 글 모음" 으로 쪽마다 거의 같음), 글 목록이 다른데 겹치면 첫 글 제목(ai·geo). korean-seo 점검: 37쪽 제목 40자 이내(최대 40)·설명 80자 이내(최대 66)·필드 안 낱말 반복 0(`check-meta.mjs` 의 `repeatedWords`)·제목 37개 모두 다름. 설명이 같은 두 쌍(astro·view-transitions, color·oklch)은 담은 글이 같은 한 편이라 그대로. 주소·글 태그 값은 그대로. axe 위반 0(태그 목록·accessibility·react·kwcag × 1440·390 × 라이트·다크), 가로 넘침 0(320·390).
 - 2026-12-10: 좁은 화면 로고 한 줄·글 끝 링크 복사. ① 320px 에서 로고가 두 줄이던 것(원래 그랬음) — 로고 `whitespace-nowrap`, 375px 미만에선 머리글 RSS 아이콘을 뺌(`siteConfig.nav` 의 `hideOnNarrow` — 바닥글에 RSS 링크 있음)·메뉴 간격 0. 360px(흔한 안드로이드 폭)에서 로고와 메뉴가 붙던 것까지 고려해 기준을 375 로. 머리글 높이 69px 고정 확인(320·360·374·375·390, 홈·태그·글). ② 글 끝 `ShareLink` — 터치 화면이고 `navigator.share` 가 있으면 "공유하기"(기기 공유 창), 아니면 "링크 복사"(클립보드). 주소는 canonical(실제 사이트 주소), 결과는 `role="status"` 로 알리고 3초 뒤 지움, 공유 창을 닫은 것(AbortError)은 조용히 끝. 외부 스크립트 없음(개인정보처리방침 그대로). axe 위반 0(글·태그 × 1440·390 × 라이트·다크, giscus 칸 제외), 가로 넘침 0.
 - 2026-12-10: 편의성 2차 점검(글자 크기·줄 길이·CLS·쪽 디자인·라이브 광고) 뒤 작은 것 셋 반영. ① 머리글 메뉴에 지금 쪽 표시 — `aria-current="page"` + 진한 글자·옅은 바탕(홈은 `/`·목록 `/N/` 만, 404 의 빌드 경로 `/404` 는 뺌, 글 쪽은 어느 메뉴도 아님). ② 테마 저장값은 시스템 설정과 다르게 고른 때만 — 시스템과 같은 쪽으로 돌아오면 `localStorage.theme` 을 지워 다시 시스템을 따르고, 저장값이 없으면 쪽을 연 채로 시스템이 바뀌어도 따라감(giscus 도 `html.dark` 를 보고 함께). ③ ADS.md 승인 뒤 순서에 "앵커 광고가 아래 버튼(목차·맨 위로)을 가리는지 확인" — 지금 라이브 광고 칸은 `unfilled`(심사 중). 확인: 11쪽 메뉴 표시, 테마 8단계 시나리오, axe 위반 0(태그·검색·홈 × 1440·390 × 라이트·다크), 가로 넘침 0(320·390). 2차 점검에서 문제없던 것: 본문 16px·줄 간격 1.75·한 줄 약 40자(모바일 22자), 실제 스크롤 CLS 0. 320px 에서 로고가 두 줄이 되는 것은 원래 그랬음(라이브도 같음) — ROADMAP.

@@ -76,6 +76,14 @@ export async function getSeriesContext(post: Post): Promise<{
   };
 }
 
+/** 글 카드에 쓸 시리즈 이름·편 번호(1부터, 시리즈 쪽 순서와 같음). 시리즈가 아니면 null. */
+export async function getSeriesPosition(
+  post: Post,
+): Promise<{ name: string; number: number } | null> {
+  const context = await getSeriesContext(post);
+  return context ? { name: context.name, number: context.index + 1 } : null;
+}
+
 /** 시리즈가 아닌 글의 앞뒤 글(발행일 기준). older = 이전 글, newer = 다음 글. */
 export async function getAdjacentPosts(
   post: Post,

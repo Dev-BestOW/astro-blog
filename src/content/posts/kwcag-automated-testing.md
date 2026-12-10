@@ -4,6 +4,7 @@ description: 'React 디자인 시스템의 KWCAG 2.2 웹 접근성을 axe·E2E �
 pubDate: 2026-10-23
 updatedDate: 2026-11-23
 tags: ['accessibility', 'kwcag', 'testing', 'react']
+topic: accessibility
 series: 'BestOW UI 만들기'
 draft: false
 ---

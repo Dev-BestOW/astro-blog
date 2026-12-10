@@ -4,6 +4,7 @@ description: 'View Transitions API 가 Baseline 이 되며 자바스크립트 �
 pubDate: 2026-07-06
 updatedDate: 2026-11-25
 tags: ['frontend', 'view-transitions', 'astro', 'performance']
+topic: web-platform
 draft: false
 ---
 

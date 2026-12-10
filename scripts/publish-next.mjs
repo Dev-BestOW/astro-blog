@@ -4,10 +4,13 @@
 // - pubDate: 프론트매터의 pubDate를 "발행일(KST)"로 덮어쓴다(없으면 삽입).
 // - 큐가 비면 아무것도 하지 않고 정상 종료(exit 0) → 워크플로가 커밋을 건너뛴다.
 // - 하루 한 편: posts/ 에 pubDate 가 오늘(KST)인 글이 있으면 아무것도 하지 않고 정상 종료(같은 방식으로 커밋을 건너뛴다).
+// - 주제(topic)가 없거나 목록 밖이면 옮기지 않고 실패(exit 1) — 그대로 posts/ 로 가면 배포 빌드가 스키마에서 깨진다.
+//   대기열은 Cloudflare 빌드 대상이 아니고 main 에선 CI 가 안 돌아, 사람이 pnpm check 를 빠뜨렸을 때의 마지막 관문이다.
 // GitHub Actions(.github/workflows/daily-post.yml)에서 매일 실행된다. 로컬 테스트: `node scripts/publish-next.mjs`.
 
 import { readdir, readFile, writeFile, unlink, access } from 'node:fs/promises';
 import { join } from 'node:path';
+import { checkTopic, readField } from './check-meta.mjs';
 
 const QUEUE_DIR = 'content-queue';
 const POSTS_DIR = 'src/content/posts';
@@ -60,6 +63,13 @@ let content = await readFile(join(QUEUE_DIR, src), 'utf8');
 // 프론트매터 존재 확인
 if (!/^---\r?\n[\s\S]*?\r?\n---/.test(content)) {
   console.error(`프론트매터(---)를 찾지 못함: ${src}. 발행 중단.`);
+  process.exit(1);
+}
+
+// 주제 확인 — 문제가 있으면 아무것도 옮기지 않는다(워크플로가 실패로 보여 알아챌 수 있게)
+const topicProblems = checkTopic(readField(content, 'topic'));
+if (topicProblems.length) {
+  console.error(`${QUEUE_DIR}/${src}: ${topicProblems.join(', ')}. 발행 중단.`);
   process.exit(1);
 }
 

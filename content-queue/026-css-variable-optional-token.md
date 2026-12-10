@@ -2,6 +2,7 @@
 title: 'CSS 변수 기본값을 breaking 없이 바꾸기 — 선택 토큰'
 description: '입력 칸 테두리 대비 1.3:1 을 고치려고 정의하지 않은 변수와 fallbackVar 로 미리 켜고 2.0 에 바꾼 과정입니다.'
 tags: ['css', 'design-system', 'accessibility']
+topic: react-design-system
 series: 'BestOW UI 만들기'
 draft: false
 ---

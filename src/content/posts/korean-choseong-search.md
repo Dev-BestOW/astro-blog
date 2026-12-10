@@ -3,6 +3,7 @@ pubDate: 2026-12-03
 title: '한글 초성 검색 구현 — ㄱㅁ 으로 국민은행 찾기'
 description: '유니코드 계산으로 자음을 뽑고, 조합 중인 글자(국미·한)까지 맞춰 목록이 깜빡이지 않게 했습니다.'
 tags: ['javascript', 'korean', 'react']
+topic: korean-ui
 series: 'BestOW UI 만들기'
 draft: false
 ---

@@ -4,6 +4,7 @@ updatedDate: 2026-11-25
 title: 'TypeScript satisfies — 타입 검사와 추론을 동시에'
 description: '`as`는 위험하고, `: Type`는 타입을 넓혀버립니다. satisfies는 "검사는 하되 좁은 추론은 유지"하는 세 번째 길입니다.'
 tags: ['typescript']
+topic: web-platform
 ---
 
 TypeScript 4.9에서 들어온 `satisfies`는 설정 객체나 디자인 토큰처럼 "형태는 검사하되 값은 그대로 두고 싶은" 상수에 쓰는 연산자입니다. **"이 값이 특정 타입을 만족하는지 검사"하면서도, 변수의 실제(좁은) 타입은 그대로 추론**되게 해줍니다.

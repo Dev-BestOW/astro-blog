@@ -3,6 +3,7 @@ pubDate: 2026-07-15
 title: 'Signals — 프레임워크 반응성이 수렴하는 지점'
 description: 'Solid·Preact·Angular·Vue·Svelte 가 이름만 다르게 향하는 Signals 반응성 개념과, 왜 지금 이슈인지 정리합니다.'
 tags: ['frontend', 'javascript']
+topic: web-platform
 draft: true
 ---
 

@@ -1,11 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../config';
+import { TOPICS } from '../lib/topics.mjs';
 
 // 소개 쪽 — 누가 무엇을 쓰는 블로그인지(검색 엔진·광고 심사가 보는 신뢰 정보). 하는 일이 바뀌면 함께 고친다.
 // 연락처는 공개된 GitHub 만 적는다(이메일·실명은 운영자가 정해서 넣는다).
 const github = 'https://github.com/Dev-BestOW';
 const discussions = 'https://github.com/Dev-BestOW/astro-blog/discussions';
+// 주로 쓰는 주제 — 첫 화면 주제 카드와 같은 다섯 주제(src/lib/topics.mjs). 이름은 주제 쪽 링크.
+const topicNotes: Record<(typeof TOPICS)[number]['slug'], string> = {
+  accessibility: 'KWCAG·WCAG 기준, 스크린리더로 직접 들어 본 결과, 자동 검사',
+  'react-design-system': '컴포넌트 설계, 폼과 입력, 테마·색 대비',
+  'web-platform': '새 웹 API, 비동기, 성능 지표(Core Web Vitals)',
+  'korean-ui': '전화번호·사업자등록번호·약관 동의처럼 한국에서만 쓰는 입력',
+  'search-blog':
+    '서치 콘솔·네이버 서치어드바이저·GEO·IndexNow 로 블로그와 문서 사이트를 검색에 드러낸 기록',
+};
 ---
 
 <BaseLayout
@@ -21,16 +31,16 @@ const discussions = 'https://github.com/Dev-BestOW/astro-blog/discussions';
 
     <h2>주로 쓰는 주제</h2>
     <ul>
-      <li>
-        <strong>웹 접근성</strong> — KWCAG·WCAG 기준, 스크린리더로 직접 들어 본 결과, 자동 검사
-      </li>
-      <li><strong>React 와 디자인 시스템</strong> — 컴포넌트 설계, 폼과 입력, 테마·색 대비</li>
-      <li>
-        <strong>JavaScript·CSS·브라우저</strong> — 새 웹 API, 비동기, 성능 지표(Core Web Vitals)
-      </li>
-      <li>
-        <strong>한국 서비스 화면</strong> — 전화번호·사업자등록번호·약관 동의처럼 한국에서만 쓰는 입력
-      </li>
+      {
+        TOPICS.map((topic) => (
+          <li>
+            <a href={`/topics/${topic.slug}/`}>
+              <strong>{topic.name}</strong>
+            </a>{' '}
+            — {topicNotes[topic.slug]}
+          </li>
+        ))
+      }
     </ul>
 
     <h2>만들고 있는 것</h2>
