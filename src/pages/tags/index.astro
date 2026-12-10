@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllTags } from '../../utils/posts';
+import { tagLabel } from '../../utils/tags';
 
 const tags = await getAllTags();
+// 설명: 글이 많은 주제 셋의 한국어 이름(없으면 태그)으로 — 이 쪽이 무엇을 모았는지 드러나게
+const top = tags
+  .slice(0, 3)
+  .map(({ tag }) => tagLabel(tag) ?? tag)
+  .join('·');
 ---
 
-<BaseLayout title="태그" description="태그별 글 모음">
+<BaseLayout
+  title="태그"
+  description={`${top} 등 주제별로 글을 모았습니다. 태그 ${tags.length}개, 글이 많은 순.`}
+>
   <h1 class="mb-6 text-2xl font-bold tracking-tight">태그</h1>
 
   {
@@ -17,9 +26,13 @@ const tags = await getAllTags();
           <li>
             <a
               href={`/tags/${tag}/`}
-              class="rounded-full border border-neutral-300 px-3 py-1 text-sm hover:border-accent hover:text-accent dark:border-neutral-700"
+              class="inline-flex items-baseline gap-1.5 rounded-full border border-neutral-300 px-3 py-1 text-sm hover:border-accent hover:text-accent dark:border-neutral-700"
             >
-              #{tag} <span class="text-neutral-500 dark:text-neutral-400">{count}</span>
+              {tagLabel(tag) ?? `#${tag}`}
+              {tagLabel(tag) && (
+                <span class="text-xs text-neutral-600 dark:text-neutral-400">#{tag}</span>
+              )}
+              <span class="text-neutral-600 dark:text-neutral-400">{count}</span>
             </a>
           </li>
         ))}

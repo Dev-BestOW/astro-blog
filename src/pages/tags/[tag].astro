@@ -3,24 +3,47 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPublishedPosts, getAllTags } from '../../utils/posts';
+import { tagLabel, tagPageDescriptions, tagPageTitle } from '../../utils/tags';
 
 export const getStaticPaths = (async () => {
   const [posts, tags] = await Promise.all([getPublishedPosts(), getAllTags()]);
+  const postsByTag = new Map(
+    tags.map(({ tag }) => [tag, posts.filter((p) => p.data.tags.includes(tag))]),
+  );
+  const descriptions = tagPageDescriptions(postsByTag);
   return tags.map(({ tag }) => ({
     params: { tag },
     props: {
       tag,
-      posts: posts.filter((p) => p.data.tags.includes(tag)),
+      posts: postsByTag.get(tag)!,
+      description: descriptions.get(tag)!,
     },
   }));
 }) satisfies GetStaticPaths;
 
-const { tag, posts } = Astro.props;
+const { tag, posts, description } = Astro.props;
+const label = tagLabel(tag);
 ---
 
-<BaseLayout title={`#${tag}`} description={`${tag} 태그의 글 모음`}>
+<BaseLayout title={tagPageTitle(tag)} description={description}>
   <h1 class="mb-6 text-2xl font-bold tracking-tight">
-    <span class="text-neutral-500 dark:text-neutral-400">#</span>{tag}
+    {
+      label ? (
+        <>
+          {label}
+          <span class="mt-1 block text-base font-normal text-neutral-600 dark:text-neutral-400">
+            #{tag} · {posts.length}편
+          </span>
+        </>
+      ) : (
+        <>
+          {`#${tag}`}
+          <span class="ml-2 text-base font-normal text-neutral-600 dark:text-neutral-400">
+            {posts.length}편
+          </span>
+        </>
+      )
+    }
   </h1>
 
   <div class="divide-y divide-neutral-200 dark:divide-neutral-800">

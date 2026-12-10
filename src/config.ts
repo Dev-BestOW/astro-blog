@@ -55,3 +55,32 @@ export const siteConfig = {
   // 개인정보처리방침의 문의처(공개 저장소 이슈)
   contactUrl: 'https://github.com/Dev-BestOW/astro-blog/issues',
 } as const;
+
+// 태그의 화면용 한국어 이름. 주소(/tags/<tag>/)와 글 프론트매터의 태그는 영어 소문자 그대로 두고, 태그 쪽·태그 목록 화면에만 쓴다.
+// 제품·도구 이름(react·css·nextjs …)은 번역하지 않아 여기에 없다 — 없는 태그는 지금처럼 `#tag` 로만 보인다(2026-12-10 표, 사용자 확인).
+export const tagLabels: Record<string, string> = {
+  javascript: '자바스크립트',
+  seo: '검색 최적화(SEO)',
+  accessibility: '웹 접근성',
+  'design-system': '디자인 시스템',
+  testing: '테스트',
+  forms: '폼·입력',
+  frontend: '프론트엔드',
+  performance: '성능',
+  typescript: '타입스크립트',
+  korean: '한국어·한국 서비스',
+  devops: '배포·운영',
+  geo: 'AI 검색 최적화(GEO)',
+  async: '비동기',
+  'web-api': '웹 API',
+  ai: 'AI',
+  analytics: '방문 통계',
+  naver: '네이버',
+  blog: '블로그 운영',
+  documentation: '문서화',
+  kwcag: '한국형 웹 접근성 지침(KWCAG)',
+  color: '색·명도 대비',
+  mobile: '모바일',
+  'view-transitions': '화면 전환',
+  validation: '유효성 검사',
+};
