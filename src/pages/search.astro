@@ -20,10 +20,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     window.addEventListener('DOMContentLoaded', () => {
-      new PagefindUI({
+      // 검색어를 주소(?q=)에 남긴다 — 결과에서 글로 갔다가 뒤로 와도 결과가 남고, 검색 결과를 링크로 건넬 수 있다.
+      // replaceState 라 글자를 칠 때마다 방문 기록이 쌓이지 않는다.
+      const setQuery = (term) => {
+        const url = new URL(window.location.href);
+        if (term) url.searchParams.set('q', term);
+        else url.searchParams.delete('q');
+        history.replaceState(history.state, '', url);
+      };
+      const ui = new PagefindUI({
         element: '#search',
         showSubResults: true,
         showImages: false,
+        processTerm: (term) => {
+          setQuery(term.trim());
+          return term;
+        },
         translations: {
           placeholder: '검색어를 입력하세요',
           zero_results: '"[SEARCH_TERM]"에 대한 결과가 없습니다',
@@ -33,7 +45,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         },
       });
       // Pagefind 입력칸은 title 만 있어 접근 가능한 이름이 약하다(axe label-title-only) — 이름을 붙인다
-      document.querySelector('#search input')?.setAttribute('aria-label', '블로그 글 검색');
+      const input = document.querySelector('#search input');
+      input?.setAttribute('aria-label', '블로그 글 검색');
+      // 입력칸을 비우면(지우기 버튼·글자 모두 지움) Pagefind 는 검색을 돌리지 않으므로 주소의 q 도 여기서 지운다
+      input?.addEventListener('input', () => {
+        if (!input.value.trim()) setQuery('');
+      });
+      document.querySelector('#search')?.addEventListener('click', (e) => {
+        if (e.target.closest?.('.pagefind-ui__search-clear')) setQuery('');
+      });
+      // 주소에 검색어가 있으면 바로 검색하고, 검색 쪽에 오면 입력칸에 커서를 둔다(검색하러 온 쪽이라 한 번 덜 누르게)
+      const q = new URLSearchParams(window.location.search).get('q')?.trim();
+      if (q) ui.triggerSearch(q);
+      input?.focus();
     });
   </script>
 

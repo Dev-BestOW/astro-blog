@@ -2,6 +2,7 @@
 import { siteConfig } from '../config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -58,7 +59,7 @@ const jsonLdText = structuredData
 ---
 
 <!doctype html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -140,5 +141,6 @@ const jsonLdText = structuredData
       <slot />
     </main>
     <Footer />
+    <BackToTop />
   </body>
 </html>

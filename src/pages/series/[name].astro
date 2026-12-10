@@ -23,7 +23,7 @@ const { name, posts } = Astro.props;
       posts.map((post, i) => (
         <li class="py-5">
           <a href={`/posts/${post.id}/`} class="group flex gap-4">
-            <span class="pt-0.5 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
+            <span class="pt-0.5 text-sm tabular-nums text-neutral-600 dark:text-neutral-400">
               {String(i + 1).padStart(2, '0')}
             </span>
             <span class="min-w-0">

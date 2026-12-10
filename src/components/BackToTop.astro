@@ -1,0 +1,53 @@
+<!--
+  맨 위로 버튼 — 화면 한 장 넘게 내려가면 오른쪽 아래에 나타난다(긴 글·시리즈 쪽에서 메뉴·목차로 돌아가기).
+  숨길 때는 hidden 이라 Tab 정지점도 생기지 않는다. 누르면 맨 위로 옮기고 포커스를 머리글 첫 링크(로고)로 옮겨
+  키보드 사용자가 화면 밖에 남은 버튼에 머무르지 않게 한다. 움직임 줄이기를 켜면 바로 이동한다.
+-->
+<button
+  type="button"
+  id="back-to-top"
+  aria-label="맨 위로"
+  title="맨 위로"
+  hidden
+  class="fixed right-4 bottom-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-300 bg-white/90 text-neutral-700 shadow-md backdrop-blur hover:text-accent sm:right-6 sm:bottom-6 dark:border-neutral-700 dark:bg-neutral-900/90 dark:text-neutral-300"
+>
+  <svg
+    class="h-5 w-5"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('back-to-top');
+  if (btn) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      btn.hidden = window.scrollY < window.innerHeight;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+    btn.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      document.querySelector<HTMLElement>('.site-header a')?.focus({ preventScroll: true });
+    });
+  }
+</script>
