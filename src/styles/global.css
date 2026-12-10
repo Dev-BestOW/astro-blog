@@ -40,6 +40,17 @@
   --accent-hover: #a5b4fc; /* indigo-300 */
 }
 
+/* 고정 머리글(Header.astro, 휴대폰 53px·sm 이상 69px) 아래로 — 소제목 이동(#주소·목차)과 Tab 포커스 이동이
+   머리글 밑에 숨지 않게(WCAG 2.4.11). 소제목마다 scroll-margin 을 따로 두면 이 값과 더해지니 여기 한 곳에만 둔다. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
 /* 목차·소제목 링크로 옮길 때 부드럽게 — 움직임 줄이기를 켠 사람에게는 바로 이동 */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -73,10 +84,10 @@ body {
   @apply mb-6 text-3xl font-bold tracking-tight;
 }
 .prose h2 {
-  @apply mt-10 mb-4 text-2xl font-semibold tracking-tight scroll-mt-20;
+  @apply mt-10 mb-4 text-2xl font-semibold tracking-tight;
 }
 .prose h3 {
-  @apply mt-8 mb-3 text-xl font-semibold tracking-tight scroll-mt-20;
+  @apply mt-8 mb-3 text-xl font-semibold tracking-tight;
 }
 .prose p {
   @apply my-4;

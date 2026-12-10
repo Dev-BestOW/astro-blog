@@ -24,8 +24,12 @@ const isCurrent = (href: string) => {
 };
 ---
 
-<header class="site-header border-b border-neutral-200 dark:border-neutral-800">
-  <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
+<!-- 늘 위에 붙어 있는 머리글(sticky). 휴대폰은 위아래 여백을 줄여 53px(데스크톱 69px) — 읽는 공간을 덜 차지하게.
+     머리글에 가리지 않게 html 의 scroll-padding-top(global.css)이 소제목 이동·포커스 이동 위치를 머리글 아래로 맞춘다. -->
+<header
+  class="site-header sticky top-0 z-30 border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950"
+>
+  <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-2 sm:py-4">
     <a href="/" class="text-lg font-bold tracking-tight whitespace-nowrap">{siteConfig.title}</a>
     <nav class="flex items-center gap-0.5 text-sm max-[375px]:gap-0 sm:gap-1">
       {
