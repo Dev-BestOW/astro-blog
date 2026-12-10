@@ -12,6 +12,7 @@ import {
 } from '../utils/posts';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import MobileToc from '../components/MobileToc.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import Comments from '../components/Comments.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -121,6 +122,8 @@ const jsonLd: Record<string, unknown> = {
       <slot />
     </div>
   </article>
+
+  <MobileToc headings={headings} />
 
   {
     (adjacent.prev || adjacent.next) && (
