@@ -10,6 +10,9 @@ const { title, description, pubDate, tags } = post.data;
 const series = await getSeriesPosition(post);
 const minutes = readingTimeMinutes(post.body);
 // 메타 한 줄: [시리즈 · 편] 날짜 · N분 · #태그… — 좁으면 자연스럽게 줄바꿈(flex-wrap).
+// 구분점 · 은 항목마다 앞에 붙인다(::before, 읽지 않게 대체 글자 ''). 안쪽 줄을 점 너비(w-4)만큼 왼쪽으로 빼고
+// 바깥을 가로로만 잘라(overflow-x: clip — 세로는 안 잘려 태그 누름 영역 유지) 줄 첫머리 점은 안 보이고, 줄 끝에 홀로 남는 점도 없다.
+const dot = "before:inline-block before:w-4 before:text-center before:content-['·'_/_'']";
 // 태그 링크는 누름 영역 24px 이상(WCAG 2.5.8) — py-1 로 넓히고 -my-1 로 줄 간격은 그대로 둔다
 ---
 
@@ -22,26 +25,34 @@ const minutes = readingTimeMinutes(post.body);
       {description}
     </p>
   </a>
-  <div
-    class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400"
-  >
-    {
-      series && (
-        <span class="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-xs font-medium text-accent dark:border-neutral-800 dark:bg-neutral-900">
-          {series.name} · {series.number}
-        </span>
-      )
-    }
-    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-    <span aria-hidden="true">·</span>
-    <span>{minutes}분</span>
-    {tags.length > 0 && <span aria-hidden="true">·</span>}
-    {
-      tags.map((tag) => (
-        <a href={`/tags/${tag}/`} class="-my-1 py-1 hover:text-accent">
-          #{tag}
-        </a>
-      ))
-    }
+  <div class="mt-3 overflow-x-clip text-sm text-neutral-600 dark:text-neutral-400">
+    <div class="-ml-4 flex flex-wrap items-center gap-y-1">
+      {
+        series && (
+          <span data-meta-item class={dot}>
+            <span class="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-xs font-medium text-accent dark:border-neutral-800 dark:bg-neutral-900">
+              {series.name} · {series.number}
+            </span>
+          </span>
+        )
+      }
+      <time data-meta-item class={dot} datetime={pubDate.toISOString()}>
+        {formatDate(pubDate)}
+      </time>
+      <span data-meta-item class={dot}>{minutes}분</span>
+      {
+        tags.length > 0 && (
+          <span data-meta-item class={dot}>
+            <span class="inline-flex flex-wrap gap-x-2">
+              {tags.map((tag) => (
+                <a href={`/tags/${tag}/`} class="-my-1 py-1 hover:text-accent">
+                  #{tag}
+                </a>
+              ))}
+            </span>
+          </span>
+        )
+      }
+    </div>
   </div>
 </article>
