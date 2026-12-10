@@ -8,10 +8,20 @@ const icons: Record<string, string> = {
   rss: 'M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M6 19a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
 };
 
-const textLinkClass =
-  'rounded-md px-2 py-1 text-neutral-600 hover:bg-neutral-200/60 dark:text-neutral-300 dark:hover:bg-neutral-800';
-const iconLinkClass =
-  'rounded-md p-2 text-neutral-600 hover:bg-neutral-200/60 dark:text-neutral-300 dark:hover:bg-neutral-800';
+// 지금 쪽의 메뉴는 aria-current="page" — 스크린리더가 "현재 페이지" 로 읽고, 화면에는 진한 글자·옅은 바탕으로 보인다
+const currentClass =
+  'aria-[current=page]:bg-neutral-200/60 aria-[current=page]:font-semibold aria-[current=page]:text-neutral-900 dark:aria-[current=page]:bg-neutral-800 dark:aria-[current=page]:text-neutral-100';
+const textLinkClass = `rounded-md px-2 py-1 text-neutral-600 hover:bg-neutral-200/60 dark:text-neutral-300 dark:hover:bg-neutral-800 ${currentClass}`;
+const iconLinkClass = `rounded-md p-2 text-neutral-600 hover:bg-neutral-200/60 dark:text-neutral-300 dark:hover:bg-neutral-800 ${currentClass}`;
+
+// 메뉴가 가리키는 구역에 지금 쪽이 들어 있는지 — 홈은 첫 화면과 목록 쪽(/2/ …)만(404 쪽의 빌드 경로 /404 도 숫자라 뺀다), 나머지는 그 경로와 하위 경로.
+// 글 쪽(/posts/…)은 어느 메뉴에도 속하지 않는다.
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => {
+  if (href === '/') return path === '/' || (/^\/\d+\/?$/.test(path) && !path.startsWith('/404'));
+  const base = href.replace(/\/$/, '');
+  return path === base || path.startsWith(`${base}/`);
+};
 ---
 
 <header class="site-header border-b border-neutral-200 dark:border-neutral-800">
@@ -25,6 +35,7 @@ const iconLinkClass =
             return (
               <a
                 href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
                 aria-label={item.label}
                 title={item.label}
                 class={`${iconLinkClass}${hidden ? ' hidden sm:inline-flex' : ''}`}
@@ -46,6 +57,7 @@ const iconLinkClass =
           return (
             <a
               href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
               class={`${textLinkClass}${hidden ? ' hidden sm:inline-block' : ''}`}
             >
               {item.label}

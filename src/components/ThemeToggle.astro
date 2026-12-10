@@ -36,9 +36,19 @@
 </button>
 
 <script is:inline>
+  // 저장값(theme)은 시스템 설정과 다르게 고른 때만 남긴다 — 시스템과 같은 쪽으로 돌아오면 지워서
+  // 그 뒤로는 다시 시스템 설정(밤에 어두운 모드 등)을 따른다. 첫 그림 전 결정은 BaseLayout <head> 스크립트.
   const btn = document.getElementById('theme-toggle');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
   btn?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    if (isDark === media.matches) localStorage.removeItem('theme');
+    else localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+  // 저장값이 없으면 쪽을 연 채로 시스템 설정이 바뀌어도 따라간다(giscus 는 html.dark 변화를 보고 함께 바뀐다)
+  media.addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.classList.toggle('dark', e.matches);
+    }
   });
 </script>
