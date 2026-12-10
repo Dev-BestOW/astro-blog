@@ -13,6 +13,7 @@ import {
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import MobileToc from '../components/MobileToc.astro';
+import ShareLink from '../components/ShareLink.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import Comments from '../components/Comments.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -124,6 +125,8 @@ const jsonLd: Record<string, unknown> = {
   </article>
 
   <MobileToc headings={headings} />
+
+  <ShareLink title={title} url={canonical} />
 
   {
     (adjacent.prev || adjacent.next) && (

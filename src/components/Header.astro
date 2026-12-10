@@ -26,11 +26,12 @@ const isCurrent = (href: string) => {
 
 <header class="site-header border-b border-neutral-200 dark:border-neutral-800">
   <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
-    <a href="/" class="text-lg font-bold tracking-tight">{siteConfig.title}</a>
-    <nav class="flex items-center gap-0.5 text-sm sm:gap-1">
+    <a href="/" class="text-lg font-bold tracking-tight whitespace-nowrap">{siteConfig.title}</a>
+    <nav class="flex items-center gap-0.5 text-sm max-[375px]:gap-0 sm:gap-1">
       {
         siteConfig.nav.map((item) => {
           const hidden = 'hideOnMobile' in item && item.hideOnMobile;
+          const narrowHidden = 'hideOnNarrow' in item && item.hideOnNarrow;
           if ('icon' in item && item.icon) {
             return (
               <a
@@ -38,7 +39,7 @@ const isCurrent = (href: string) => {
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
                 aria-label={item.label}
                 title={item.label}
-                class={`${iconLinkClass}${hidden ? ' hidden sm:inline-flex' : ''}`}
+                class={`${iconLinkClass}${hidden ? ' hidden sm:inline-flex' : ''}${narrowHidden ? ' max-[375px]:hidden' : ''}`}
               >
                 <svg
                   class="h-5 w-5"

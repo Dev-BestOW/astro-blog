@@ -1,0 +1,79 @@
+---
+interface Props {
+  title: string;
+  /** 공유할 주소 — 글의 canonical(절대 주소). 로컬·미리보기에서 눌러도 실제 사이트 주소가 나간다 */
+  url: string;
+}
+const { title, url } = Astro.props;
+---
+
+<!--
+  글 끝 공유. 터치 화면(휴대폰)에서는 기기 공유 창(navigator.share — 카카오톡 등)을 열고,
+  그 밖에는 주소를 클립보드에 복사한다. 외부 스크립트·추적 없음(개인정보처리방침 변경 불필요).
+  결과("주소를 복사했어요")는 role="status" 로 스크린리더에도 알린다.
+-->
+<div class="mt-12 flex flex-wrap items-center gap-3" data-pagefind-ignore>
+  <button
+    type="button"
+    data-share-link
+    data-title={title}
+    data-url={url}
+    class="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 px-3 py-1.5 text-sm text-neutral-700 hover:border-accent hover:text-accent dark:border-neutral-700 dark:text-neutral-300"
+  >
+    <svg
+      class="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1 1"></path>
+      <path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1-1"></path>
+    </svg>
+    <span data-share-label>링크 복사</span>
+  </button>
+  <span role="status" data-share-status class="text-sm text-neutral-600 dark:text-neutral-400"
+  ></span>
+</div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-share-link]');
+  const label = btn?.querySelector<HTMLElement>('[data-share-label]');
+  const status = document.querySelector<HTMLElement>('[data-share-status]');
+
+  if (btn && label && status) {
+    const { title = '', url = location.href } = btn.dataset;
+    // 휴대폰처럼 손가락으로 쓰는 화면이고 기기 공유를 지원할 때만 공유 창 — PC 브라우저의 공유 창은 오히려 번거롭다
+    const useShare =
+      typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    if (useShare) label.textContent = '공유하기';
+
+    let timer: number | undefined;
+    const say = (text: string) => {
+      status.textContent = text;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = ''), 3000);
+    };
+
+    btn.addEventListener('click', async () => {
+      if (useShare) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch (e) {
+          // 사용자가 공유 창을 닫은 것(AbortError)은 실패가 아니다 — 그 밖의 오류만 복사로 넘어간다
+          if (e instanceof DOMException && e.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        say('주소를 복사했어요.');
+      } catch {
+        say(`복사하지 못했어요. 주소: ${url}`);
+      }
+    });
+  }
+</script>

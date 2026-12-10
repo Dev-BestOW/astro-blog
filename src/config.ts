@@ -24,7 +24,8 @@ export const siteConfig = {
     { label: '시리즈', href: '/series' },
     { label: '소개', href: '/about/', hideOnMobile: true }, // 모바일은 바닥글 링크로(머리글이 넘쳐 로고가 두 줄이 됨)
     { label: '검색', href: '/search', icon: 'search' },
-    { label: 'RSS', href: '/rss.xml', icon: 'rss' },
+    // hideOnNarrow: 375px 미만(320·360 폭 휴대폰)에선 머리글이 넘치거나 로고와 붙으므로 뺀다 — 바닥글에 RSS 링크가 있다
+    { label: 'RSS', href: '/rss.xml', icon: 'rss', hideOnNarrow: true },
   ],
   // giscus 댓글 (GitHub Discussions 기반).
   // repoId·categoryId는 https://giscus.app 또는 GitHub GraphQL에서 얻는다.
