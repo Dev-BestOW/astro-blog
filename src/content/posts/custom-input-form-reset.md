@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-12
 title: 'React 커스텀 입력이 form.reset() 에 반응하지 않을 때'
 description: '상태로 값을 드는 컴포넌트는 초기화 버튼이 닿지 않습니다. reset 이벤트 구독, 제어·비제어 구분, 폼 공통 계약 테스트로 고친 기록입니다.'
 tags: ['react', 'forms', 'testing']
