@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-13
 title: 'PR 마다 INP·LCP 재기 — Event Timing 측정'
 description: 'CPU 4배 스로틀과 main 번갈아 재기로 상호작용 반응 시간을 잰 기록과, 압축 안 한 서버가 LCP 를 부풀린 함정입니다.'
 tags: ['performance', 'playwright', 'github-actions']
