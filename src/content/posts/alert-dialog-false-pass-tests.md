@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-14
 title: 'React 확인 대화상자 — 거짓으로 통과한 테스트 둘'
 description: 'Radix Dialog 위에 AlertDialog 를 만들며 정한 처음 포커스·바깥 클릭과, 구현을 지워도 통과하던 테스트 이야기입니다.'
 tags: ['react', 'accessibility', 'testing']
