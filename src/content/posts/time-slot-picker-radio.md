@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-18
 title: '예약 시간 칸 만들기 — 네이티브 radio 와 접근 가능한 이름'
 description: '병원·미용실 예약처럼 30분 간격 시간을 고르는 TimeSlotPicker 를 만들며 겪은 클릭 가로막힘과 이름 속 공백 문제를 정리합니다.'
 tags: ['react', 'accessibility', 'forms']
