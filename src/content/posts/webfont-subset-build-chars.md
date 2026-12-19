@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-19
 title: '웹폰트 용량 줄이기 — 빌드 뒤 쓰인 글자만 남기기'
 description: 'Pretendard 가변 글꼴 630 kB 를 사이트에 나온 글자와 굵기 400~700 만 남겨 137 kB 로 만든 빌드 스크립트입니다.'
 tags: ['performance', 'astro', 'css']
