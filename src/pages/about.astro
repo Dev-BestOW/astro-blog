@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../config';
+import { authorPerson } from '../lib/author';
 import { TOPICS } from '../lib/topics.mjs';
 
 // 소개 쪽 — 누가 무엇을 쓰는 블로그인지(검색 엔진·광고 심사가 보는 신뢰 정보). 하는 일이 바뀌면 함께 고친다.
@@ -16,10 +17,18 @@ const topicNotes: Record<(typeof TOPICS)[number]['slug'], string> = {
   'search-blog':
     '서치 콘솔·네이버 서치어드바이저·GEO·IndexNow 로 블로그와 문서 사이트를 검색에 드러낸 기록',
 };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: authorPerson.url,
+  mainEntity: authorPerson,
+};
 ---
 
 <BaseLayout
   title="소개"
+  jsonLd={jsonLd}
   description={`${siteConfig.title}를 쓰는 사람과 다루는 주제, 연락 방법을 소개합니다.`}
 >
   <article class="prose max-w-none">
