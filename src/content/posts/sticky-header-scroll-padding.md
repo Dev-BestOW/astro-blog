@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-20
 title: '고정 헤더가 포커스를 가릴 때 — scroll-padding-top'
 description: 'sticky 머리글 아래로 소제목 이동과 Tab 이동 위치를 맞췄습니다. scroll-margin 을 함께 두면 여백이 두 번 더해집니다.'
 tags: ['accessibility', 'css']
