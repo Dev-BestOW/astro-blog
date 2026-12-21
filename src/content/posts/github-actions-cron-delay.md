@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-21
 title: 'GitHub Actions cron 지연 — 예약 발행 97번 실측'
 description: '09:00 KST 로 맞춘 실행이 실제로는 대개 오후에 돌았습니다. 하루 두 편이 나갈 뻔한 일과 두 달 동안 멈춘 일도 정리했습니다.'
 tags: ['github-actions', 'blog']
