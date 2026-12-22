@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-22
 title: '한글 입력 중 Enter 가 두 번 처리될 때 — isComposing'
 description: '검색 목록에서 은행을 고르면 입력창이 "국민은행국" 으로 깨졌습니다. 조합 중인 키를 거르는 조건과 Chrome 에서 재현한 E2E 입니다.'
 tags: ['react', 'korean', 'testing', 'playwright']
