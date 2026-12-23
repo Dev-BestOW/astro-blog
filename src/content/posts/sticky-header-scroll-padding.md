@@ -4,6 +4,7 @@ title: '고정 헤더가 포커스를 가릴 때 — scroll-padding-top'
 description: 'sticky 머리글 아래로 소제목 이동과 Tab 이동 위치를 맞췄습니다. scroll-margin 을 함께 두면 여백이 두 번 더해집니다.'
 tags: ['accessibility', 'css']
 topic: accessibility
+series: '블로그 만들고 운영하기'
 ---
 
 이 블로그의 머리글은 2026-12-10 부터 화면 위에 늘 붙어 있습니다(`position: sticky`). 휴대폰에서는 위아래 여백을 줄여 53px, 640px 이상 화면에서는 69px 입니다.

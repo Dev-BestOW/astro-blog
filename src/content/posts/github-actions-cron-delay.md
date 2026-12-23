@@ -4,6 +4,7 @@ title: 'GitHub Actions cron 지연 — 예약 발행 97번 실측'
 description: '09:00 KST 로 맞춘 실행이 실제로는 대개 오후에 돌았습니다. 하루 두 편이 나갈 뻔한 일과 두 달 동안 멈춘 일도 정리했습니다.'
 tags: ['github-actions', 'blog']
 topic: search-blog
+series: '블로그 만들고 운영하기'
 ---
 
 이 블로그는 미리 써 둔 글을 하루 한 편씩 자동으로 발행합니다. 글을 `content-queue/` 폴더에 쌓아 두면 GitHub Actions 워크플로가 매일 한 편을 꺼내 글 폴더로 옮기고 `main` 에 push 하고, Cloudflare 가 그 push 를 받아 배포합니다.

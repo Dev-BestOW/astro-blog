@@ -4,6 +4,7 @@ title: '웹폰트 용량 줄이기 — 빌드 뒤 쓰인 글자만 남기기'
 description: 'Pretendard 가변 글꼴 630 kB 를 사이트에 나온 글자와 굵기 400~700 만 남겨 137 kB 로 만든 빌드 스크립트입니다.'
 tags: ['performance', 'astro', 'css']
 topic: web-platform
+series: '블로그 만들고 운영하기'
 ---
 
 이 블로그는 본문 글꼴로 Pretendard 가변 글꼴(Variable)을 직접 올려 씁니다. 처음에는 상용 한글 2,780자를 담은 woff2 파일 하나(630 kB)를 모든 쪽에서 받았습니다. 쪽 하나를 열 때 받는 양의 3분의 2가 이 글꼴이었습니다.

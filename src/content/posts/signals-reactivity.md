@@ -5,6 +5,7 @@ description: 'Solid·Preact·Angular·Vue·Svelte 가 이름만 다르게 향하
 tags: ['frontend', 'javascript']
 topic: web-platform
 draft: true
+series: '자바스크립트 다시 보기'
 ---
 
 최근 프론트엔드 프레임워크들이 약속이나 한 듯 **Signals**라는 개념으로 수렴하고 있습니다. 이름은 제각각이지만(runes, refs, signals) 핵심 아이디어는 같습니다. 6년차라면 특정 프레임워크가 아니라 **이 원시 개념 자체**를 이해해 두는 게 남는 장사입니다.

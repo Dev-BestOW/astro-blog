@@ -6,6 +6,7 @@ updatedDate: 2026-11-25
 tags: ['frontend', 'view-transitions', 'astro', 'performance']
 topic: web-platform
 draft: false
+series: '요즘 CSS와 브라우저'
 ---
 
 SPA가 MPA(여러 쪽으로 된 사이트)를 이긴 이유 중 하나는 "쪽을 옮길 때 화면이 하얗게 깜빡이지 않는다"였습니다. 부드러운 전환을 위해 라우팅과 상태를 클라이언트로 가져왔고, 그 대가로 번들과 하이드레이션 비용을 치렀습니다. 이제는 이 전환을 브라우저가 CSS 한 줄로 해 줍니다. 서버가 그린 쪽을 그대로 내려보내는 MPA도 자바스크립트 없이 전환을 얻을 수 있게 된 것입니다.

@@ -6,6 +6,7 @@ updatedDate: 2026-11-18
 tags: ['astro', 'blog']
 topic: search-blog
 draft: true
+series: '블로그 만들고 운영하기'
 ---
 
 첫 글입니다. 이 블로그는 **Astro**로 만들어졌고, 정적으로 빌드되어 Cloudflare Pages에 배포됩니다.
