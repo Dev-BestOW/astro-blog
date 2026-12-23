@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPublishedPosts, getAllTags } from '../../utils/posts';
+import { MIN_INDEXED_TAG_POSTS } from '../../lib/sitemap-tags.mjs';
 import { tagLabel, tagPageDescriptions, tagPageTitle } from '../../utils/tags';
 
 export const getStaticPaths = (async () => {
@@ -25,7 +26,11 @@ const { tag, posts, description } = Astro.props;
 const label = tagLabel(tag);
 ---
 
-<BaseLayout title={tagPageTitle(tag)} description={description}>
+<BaseLayout
+  title={tagPageTitle(tag)}
+  description={description}
+  noindex={posts.length < MIN_INDEXED_TAG_POSTS}
+>
   <h1 class="mb-6 text-2xl font-bold tracking-tight">
     {
       label ? (
@@ -50,5 +55,5 @@ const label = tagLabel(tag);
     {posts.map((post) => <PostCard post={post} />)}
   </div>
 
-  <a href="/tags" class="mt-8 inline-block text-sm text-accent hover:underline"> ← 모든 태그 </a>
+  <a href="/tags/" class="mt-8 inline-block text-sm text-accent hover:underline"> ← 모든 태그 </a>
 </BaseLayout>

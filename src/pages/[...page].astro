@@ -124,8 +124,8 @@ const sectionTitle = 'mb-3 border-l-[3px] border-accent pl-2 text-xl font-bold t
   }
 
   <Pagination
-    prevUrl={page.url.prev}
-    nextUrl={page.url.next}
+    prevUrl={page.url.prev?.replace(/\/?$/, '/')}
+    nextUrl={page.url.next?.replace(/\/?$/, '/')}
     currentPage={page.currentPage}
     lastPage={page.lastPage}
   />

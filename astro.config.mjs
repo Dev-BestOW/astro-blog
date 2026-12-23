@@ -5,11 +5,14 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeTableWrap from './src/lib/rehype-table-wrap.mjs';
 import { withPostLastmod } from './src/lib/sitemap-lastmod.mjs';
+import { indexedTagFilter } from './src/lib/sitemap-tags.mjs';
 
 // 배포 도메인 (src/config.ts의 SITE_URL과 일치시킬 것)
 const SITE = 'https://jiwon-seok.com';
 
 // https://astro.build/config
+const isIndexedTag = indexedTagFilter('./src/content/posts');
+
 export default defineConfig({
   site: SITE,
   output: 'static',
@@ -18,8 +21,8 @@ export default defineConfig({
     mdx(),
     sitemap({
       serialize: withPostLastmod('./src/content/posts'),
-      // 사이트 내부 검색 쪽은 검색 대상이 아니다(search.astro 의 noindex 와 함께)
-      filter: (page) => new URL(page).pathname !== '/search/',
+      // 사이트 내부 검색 쪽과 글이 1편뿐인 태그 쪽은 검색 대상이 아니다(각 쪽의 noindex 와 함께)
+      filter: (page) => new URL(page).pathname !== '/search/' && isIndexedTag(page),
     }),
   ],
   markdown: {

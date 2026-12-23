@@ -8,4 +8,6 @@ export const authorPerson = {
   '@id': `${about}#person`,
   name: siteConfig.author,
   url: about,
+  // 같은 사람의 공개 계정 — 이름이 비슷한 다른 대상(Bestow Inc 등)과 가른다
+  sameAs: ['https://github.com/Dev-BestOW'],
 };
