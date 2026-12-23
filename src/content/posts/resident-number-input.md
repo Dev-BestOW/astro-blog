@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-23
 title: '주민등록번호 입력 칸 만들기 — 두 칸·가림·붙여넣기'
 description: '앞 6자리와 뒷자리를 나눠 받고 다 채워도 포커스를 넘기지 않았습니다. 검증 숫자를 보지 않는 이유도 다룹니다.'
 tags: ['react', 'korean', 'accessibility', 'forms']
