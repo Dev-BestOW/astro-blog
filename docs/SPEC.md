@@ -146,6 +146,7 @@ seriesOrder?: number          // 시리즈 내 순서(오름차순). 없으면 p
 
 ## 변경 이력
 
+- 2026-12-23: 대기열 043·045·047~050 원고 재검토 — 기록·코드와 다른 문장 수정(실험 편수, `:has()` 예시 위치, 대표번호 마스킹 예외, 확인하지 않은 원인 설명, tarball 도구 이름, 경과 일수). 발행 전이라 `updatedDate` 없음.
 - 2026-12-23: 글 예약 — 대기열 043~050 8편(배포에서만 난 Children.only·설정 목록 마크업·애드센스 거절 대응·기본 템플릿 전역 CSS·배포 전 설치 점검·전화번호와 사업자번호 입력·발행 글 사실 점검·컴포넌트 비교 오판). 근거는 BestOW UI·블로그의 코드와 기록. 큐 글을 `posts/` 에 잠깐 복사해 check·lint·format:check·build 통과, 글 속 내부 링크 깨짐 0, 복사본 삭제.
 - 2026-12-23: 시리즈 없던 발행 글 13편과 초안 2편(`hello-world`·`signals-reactivity`)을 흐름별 시리즈 셋으로 묶음(사용자 선택) — `자바스크립트 다시 보기` 6편(+초안 1), `요즘 CSS와 브라우저` 4편, `블로그 만들고 운영하기` 3편(+초안 1). 순서는 `seriesOrder` 없이 발행일순, 프론트매터 `series` 만 더해 `updatedDate` 는 그대로. check·lint·format:check·build 통과, 빌드된 시리즈 쪽 편수 확인. 브라우저(axe·가로 넘침) 점검은 안 함(화면 코드 변경 없음).
 - 2026-12-20: 구조화 데이터의 작성자 정보(`src/lib/author.ts`) — 글의 `author`·`publisher` 를 같은 `Person`(`@id`·`url` = `/about/`)으로(발행자는 `Organization` 에서 바꿈), `/about/` 에 `ProfilePage` 추가. GEO 점검 도구의 지적을 계기로 — 검색·AI 인용 효과는 기대하지 않음.

@@ -6,7 +6,7 @@ topic: react-design-system
 series: 'BestOW UI 만들기'
 ---
 
-모노레포 안에서는 테스트가 모두 통과해도, 설치한 사람에게는 깨질 수 있습니다. 저장소 안에서는 소스를 바로 보거나 같은 설정을 함께 쓰기 때문입니다. 2026-10-16, [BestOW UI](https://bestow-ui.com/) 1.0.0 을 내기 전에 `pnpm pack` 으로 만든 tarball 을 새 프로젝트에 설치해 확인했습니다. React 18·19, TypeScript 5.4·5.9, ESM·CJS, Next.js 서버 컴포넌트, 브라우저를 조합했고 5가지를 고쳤습니다.
+모노레포 안에서는 테스트가 모두 통과해도, 설치한 사람에게는 깨질 수 있습니다. 저장소 안에서는 소스를 바로 보거나 같은 설정을 함께 쓰기 때문입니다. 2026-10-16, [BestOW UI](https://bestow-ui.com/) 1.0.0 을 내기 전에 패킹한 tarball 을 새 프로젝트에 설치해 확인했습니다. React 18·19, TypeScript 5.4·5.9, ESM·CJS, Next.js 서버 컴포넌트, 브라우저를 조합했고 5가지를 고쳤습니다.
 
 ## 1. CJS 프로젝트의 타입 오류 (TS1479)
 
