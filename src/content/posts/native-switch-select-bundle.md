@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-24
 title: 'Radix 없이 Switch 만들기 — 번들 크기 실측'
 description: 'Switch 를 button 으로 다시 만들었지만 폼 묶음은 0.44 kB 만 줄었습니다. 큰 차이는 네이티브 select 쪽에서 났습니다.'
 tags: ['react', 'performance', 'design-system', 'forms']
