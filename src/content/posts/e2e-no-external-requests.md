@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-25
 title: 'E2E 테스트가 인터넷에 기대지 않게 — 바깥 요청 감시'
 description: '운영 사이트 파비콘을 받다가 CI Firefox 가 가끔 실패했습니다. page.route 대신 지켜보기만 하는 fixture 로 고쳤습니다.'
 tags: ['testing', 'playwright', 'github-actions']
