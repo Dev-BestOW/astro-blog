@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-26
 title: '혼자 운영하는 오픈소스 보안 점검 — 도메인·npm·GitHub'
 description: 'DNSSEC·CAA·메일 위조 방지·npm 배포 권한·security.txt·사이트 감시를 하루에 고치고, 한 달 뒤 다시 확인했습니다.'
 tags: ['devops', 'npm', 'github', 'github-actions']
