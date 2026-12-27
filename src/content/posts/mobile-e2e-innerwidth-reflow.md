@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-27
 title: '모바일 E2E 가로 넘침 검사 — innerWidth 함정'
 description: 'Pixel 7 에뮬레이션에서는 내용이 넓어지면 화면 폭 값도 따라 늘어 문제를 놓쳤습니다. 기기 폭과 견주도록 고쳤습니다.'
 tags: ['testing', 'playwright', 'mobile', 'accessibility']
