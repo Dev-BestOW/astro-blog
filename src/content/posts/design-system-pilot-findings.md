@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-28
 title: '디자인 시스템 실제 도입 점검 — 버그 4개와 빈칸 13개'
 description: '관리자 화면과 실제 서비스에 BestOW UI 만 써서 막힌 곳을 모았습니다. 무엇을 고쳤고 무엇이 남았는지 정리했습니다.'
 tags: ['design-system', 'react', 'nextjs']
