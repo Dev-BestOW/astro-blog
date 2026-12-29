@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-29
 title: '배포에서만 난 React.Children.only 에러 원인'
 description: '로컬과 CI는 통과했는데 Pages 배포만 실패했습니다. 서버 컴포넌트가 자식을 지연 참조로 보내는 경우를 다룹니다.'
 tags: ['react', 'nextjs', 'server-components', 'debugging']
