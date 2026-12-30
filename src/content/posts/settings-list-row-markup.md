@@ -1,4 +1,5 @@
 ---
+pubDate: 2026-12-30
 title: '누를 수 있는 설정 목록, 마크업 만드는 법'
 description: '링크·버튼·스위치가 섞인 행을 ul과 li 구조로 나누고 키보드와 스크린리더까지 맞췄습니다.'
 tags: ['accessibility', 'html', 'react']
