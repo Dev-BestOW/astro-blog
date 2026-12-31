@@ -52,6 +52,9 @@ export const siteConfig = {
     adfitWidth: 320,
     adfitHeight: 100,
   },
+  // 방문 통계 Google Analytics 4 측정 ID('G-…', 공개 값). 비우면 스크립트와 개인정보처리방침 항목이 함께 빠진다.
+  // Cloudflare Web Analytics 는 코드가 아니라 Cloudflare 설정으로 붙어 있다.
+  gaMeasurementId: 'G-SG4QGD0JZ8' as string,
   // 개인정보처리방침의 문의처(공개 저장소 이슈)
   contactUrl: 'https://github.com/Dev-BestOW/astro-blog/issues',
 } as const;

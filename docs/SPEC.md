@@ -146,6 +146,7 @@ seriesOrder?: number          // 시리즈 내 순서(오름차순). 없으면 p
 
 ## 변경 이력
 
+- 2026-12-31: Google Analytics 4 추가(사용자 결정 — 쿠키 씀, 동의 배너 없음). `siteConfig.gaMeasurementId` 가 있으면 `BaseLayout` 이 실제 도메인(`jiwon-seok.com`)에서만 gtag 를 불러온다(로컬·PR 미리보기 제외). Google 신호·광고 개인 최적화 끔, 애드센스 설정과 Cloudflare Web Analytics 는 그대로. 개인정보처리방침에 항목 추가(시행일 12/31).
 - 2026-12-23: SEO·GEO 점검 후속 — ① 작성자 JSON-LD 에 `sameAs`(GitHub)와 글 머리 작성자 링크 ② 메뉴·목록 이동 링크에 끝 `/`(없으면 307) ③ 글이 1편뿐인 태그 쪽은 `noindex, follow` + 사이트맵 제외(`src/lib/sitemap-tags.mjs`, 2편이 되면 저절로 다시 들어감). 효과(색인·인용)는 측정하지 않음.
 - 2026-12-23: 대기열 043·045·047~050 원고 재검토 — 기록·코드와 다른 문장 수정(실험 편수, `:has()` 예시 위치, 대표번호 마스킹 예외, 확인하지 않은 원인 설명, tarball 도구 이름, 경과 일수). 발행 전이라 `updatedDate` 없음.
 - 2026-12-23: 글 예약 — 대기열 043~050 8편(배포에서만 난 Children.only·설정 목록 마크업·애드센스 거절 대응·기본 템플릿 전역 CSS·배포 전 설치 점검·전화번호와 사업자번호 입력·발행 글 사실 점검·컴포넌트 비교 오판). 근거는 BestOW UI·블로그의 코드와 기록. 큐 글을 `posts/` 에 잠깐 복사해 check·lint·format:check·build 통과, 글 속 내부 링크 깨짐 0, 복사본 삭제.

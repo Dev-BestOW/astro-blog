@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../config';
 
 // 개인정보처리방침. 실제로 쓰는 서비스만 적는다 — 서비스를 더하거나 빼면(광고·댓글·통계) 이 쪽도 고친다.
-const effectiveDate = '2026년 11월 17일';
+const effectiveDate = '2026년 12월 31일';
 const { adfitUnit } = siteConfig.ads;
+const { gaMeasurementId } = siteConfig;
 const commentsOn = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.categoryId);
 ---
 
@@ -38,6 +39,35 @@ const commentsOn = Boolean(siteConfig.giscus.repoId && siteConfig.giscus.categor
       개인을 알아볼 수 있는 정보를 받지 않습니다. 자세한 내용은
       <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>를 참고하세요.
     </p>
+
+    {
+      gaMeasurementId && (
+        <>
+          <h3>방문 통계 (Google Analytics 4)</h3>
+          <p>
+            어디서 들어와 어떤 글을 읽는지 알기 위해 Google Analytics 4 를 씁니다. 다시 온 방문인지
+            구분하려고 <code>_ga</code> 로 시작하는 쿠키에 임의로 만든 번호를 저장하며, 본 쪽
+            주소·유입 경로·브라우저와 기기 종류·대략적인 지역·스크롤과 바깥 링크 클릭 같은 사용
+            기록이 Google 서버로 보내져 처리됩니다. 이 통계를 광고에 쓰는 기능(Google 신호
+            데이터·광고 개인 최적화)은 꺼 두었습니다.
+          </p>
+          <ul>
+            <li>
+              원하지 않으면 브라우저에서 쿠키를 막거나{' '}
+              <a href="https://tools.google.com/dlpage/gaoptout">
+                Google Analytics 차단 브라우저 부가기능
+              </a>
+              을 설치하면 됩니다.
+            </li>
+            <li>
+              Google 이 정보를 처리하는 방식은{' '}
+              <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>에서 볼 수
+              있습니다.
+            </li>
+          </ul>
+        </>
+      )
+    }
 
     {
       commentsOn && (

@@ -86,6 +86,7 @@ lint·서식 실패가 드러나지 않는다(2026-11-17 format:check 가 md 7�
 - 광고·댓글·통계 등 외부 서비스를 더하거나 빼면 **개인정보처리방침(`src/pages/privacy.astro`)과 시행일**을 함께 고친다.
   광고 심사 중에는 `ads.txt`·소유 확인 메타를 바꾸지 않고, `/privacy/` 는 지우거나 주소를 바꾸지 않는다(내용을 사실에 맞게 고치는 것은 된다).
   방문 통계(Cloudflare Web Analytics)는 코드가 아니라 Cloudflare 설정으로 붙어 있다 — 끄거나 바꾸면 방침도 고친다.
+  Google Analytics 4 는 `siteConfig.gaMeasurementId`(비우면 스크립트·방침 항목이 함께 빠진다).
 - 소개 쪽(`/about/`)에는 공개 GitHub 연락처만 둔다 — 이메일·실명은 운영자가 정해서 넣는다.
 
 ## 글 쓰는 법

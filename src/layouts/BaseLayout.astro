@@ -56,6 +56,12 @@ const structuredData: Record<string, unknown> | undefined =
 const jsonLdText = structuredData
   ? JSON.stringify(structuredData).replace(/</g, '\\u003c')
   : undefined;
+
+// GA4 불러오기. gtag 는 배열이 아니라 `arguments` 객체를 받아야 해서 Google 이 주는 모양 그대로 문자열로 둔다.
+const { gaMeasurementId } = siteConfig;
+const gaScript = gaMeasurementId
+  ? `if(location.hostname===${JSON.stringify(new URL(siteConfig.url).hostname)}){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)},{allow_google_signals:false,allow_ad_personalization_signals:false});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}';document.head.appendChild(s)}`
+  : undefined;
 ---
 
 <!doctype html>
@@ -98,6 +104,9 @@ const jsonLdText = structuredData
         </>
       )
     }
+
+    <!-- Google Analytics 4: 실제 도메인에서만 불러온다(로컬 미리보기·PR 미리보기 방문이 섞이지 않게). 광고용 기능은 끔 -->
+    {gaScript && <script is:inline set:html={gaScript} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
