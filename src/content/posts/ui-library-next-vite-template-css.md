@@ -1,4 +1,5 @@
 ---
+pubDate: 2027-01-01
 title: 'Next.js 기본 템플릿에서 UI 라이브러리가 깨질 때'
 description: 'create-next-app과 Vite의 전역 CSS가 컴포넌트를 덮는 세 가지 경우와 해결 방법입니다.'
 tags: ['css', 'nextjs', 'vite', 'tailwind']
