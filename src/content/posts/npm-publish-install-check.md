@@ -1,4 +1,5 @@
 ---
+pubDate: 2027-01-02
 title: 'npm 배포 전 설치해 봐야 보이는 버그 5개'
 description: 'tarball을 빈 프로젝트에 설치해 CJS 타입, SSR 경고, 서버 함수 호출, 색 대비 문제를 찾았습니다.'
 tags: ['npm', 'typescript', 'nextjs', 'testing']
