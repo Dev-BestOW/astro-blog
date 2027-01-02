@@ -146,6 +146,7 @@ seriesOrder?: number          // 시리즈 내 순서(오름차순). 없으면 p
 
 ## 변경 이력
 
+- 2027-01-02: Bing Webmaster Tools 등록(사용자) — 사이트맵 `sitemap-index.xml` 성공(목차 파일이라 발견된 주소 1), 첫 화면·글 7편·주제 모음 2쪽을 URL 제출. 등록 직후 검색 성능(11/13–12/31)은 노출 1·클릭 0. 왼쪽 메뉴에 URL Submission 이 안 보이면 `https://www.bing.com/webmasters/submiturl?siteUrl=https://jiwon-seok.com/` 로 바로 연다. Bing 의 "제목·설명이 너무 짧음" 추천은 따르지 않음(네이버 40·80자 기준 유지).
 - 2026-12-31: Google Analytics 4 추가(사용자 결정 — 쿠키 씀, 동의 배너 없음). `siteConfig.gaMeasurementId` 가 있으면 `BaseLayout` 이 실제 도메인(`jiwon-seok.com`)에서만 gtag 를 불러온다(로컬·PR 미리보기 제외). Google 신호·광고 개인 최적화 끔, 애드센스 설정과 Cloudflare Web Analytics 는 그대로. 개인정보처리방침에 항목 추가(시행일 12/31).
 - 2026-12-23: SEO·GEO 점검 후속 — ① 작성자 JSON-LD 에 `sameAs`(GitHub)와 글 머리 작성자 링크 ② 메뉴·목록 이동 링크에 끝 `/`(없으면 307) ③ 글이 1편뿐인 태그 쪽은 `noindex, follow` + 사이트맵 제외(`src/lib/sitemap-tags.mjs`, 2편이 되면 저절로 다시 들어감). 효과(색인·인용)는 측정하지 않음.
 - 2026-12-23: 대기열 043·045·047~050 원고 재검토 — 기록·코드와 다른 문장 수정(실험 편수, `:has()` 예시 위치, 대표번호 마스킹 예외, 확인하지 않은 원인 설명, tarball 도구 이름, 경과 일수). 발행 전이라 `updatedDate` 없음.
